@@ -217,3 +217,6 @@ import ABCCofibrations.HomotopyColimitExistence
 import ABCCofibrations.PartialAdjunction
 import ABCCofibrations.HomotopyColimitAdjunction
 import ABCCofibrations.HomotopyColimitIdentification
+import ABCCofibrations.ExtensionUpToWeakEquivalence
+import ABCCofibrations.ConstantTelescopeProof
+import ABCCofibrations.HomotopyColimitsCF5

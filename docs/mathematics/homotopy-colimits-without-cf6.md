@@ -412,10 +412,12 @@ relative to it. The main theorem then reads "CF1–CF5 and T3c imply homotopy
 colimits for all small diagrams", and the investigation of CF1–CF5 ⇒ T3c
 proceeds separately.
 
-## 6A. A proof of T3c from CF1–CF5 (draft, not yet formalized)
+## 6A. A proof of T3c from CF1–CF5 (formalized)
 
 This section proves T3c in the saturated structure, using CF1–CF5 only. It is
-a paper proof; the Lean formalization is planned. The weak equivalences are
+formalized in `ExtensionUpToWeakEquivalence.lean` (Lemma E, CF5 gluing) and
+`ConstantTelescopeProof.lean` (the rest); `HomotopyColimitsCF5.lean` discharges
+every hypothesis of Thm. 9.6.3′ in the saturated structure. The weak equivalences are
 assumed saturated: a map is a weak equivalence iff it becomes invertible in
 $\operatorname{ho}M$. All objects below are cofibrant.
 
@@ -621,8 +623,10 @@ category with CF5, and the hypothesis `hT` can be discharged throughout.
 
 ## 7. Differences from the paper
 
-- The paper assumes CF1–CF6 and uses $\Delta'D$. This plan assumes CF1–CF5,
-  together with T3c until it is proved, and uses $\tilde E$.
+- The paper assumes CF1–CF6 and uses $\Delta'D$. This development assumes only
+  CF1–CF5 and uses $\tilde E$. The results hold in the saturated structure, where
+  T3c and 2-out-of-6 are theorems (§6A); the diagram categories carry the pointwise
+  saturated weak equivalences.
 - Homotopy colimits along $u$ are characterized by the adjunction with
   $\operatorname{ho}u^*$ and by Def. 9.6.1 on
   $M^{D_1}_{\operatorname{colim}u}$. Without CF6 the latter subcategory can be
@@ -642,7 +646,8 @@ category with CF5, and the hypothesis `hT` can be discharged throughout.
 | Zigzag $Z$, degree, $\pi\colon Z\to\omega$ | `Zigzag.lean` | done |
 | T1 for $Z$ (existence, cofibrancy, homotopy invariance, CF1–CF5) | `Zigzag.lean` | done |
 | T3c as a hypothesis (`ConstantTelescopeAxiom`), and CF6 ⇒ T3c | `ZigzagConstantTelescope.lean` | done |
-| CF1–CF5 + saturation ⇒ T3c (§6A) | | paper proof written; Lean planned |
+| CF1–CF5 + saturation ⇒ T3c (§6A) | `ExtensionUpToWeakEquivalence.lean`, `ConstantTelescopeProof.lean` | done |
+| Thm. 9.6.3′ from CF1–CF5 alone (saturated structure) | `HomotopyColimitsCF5.lean` | done |
 | CF6 ⇒ T3 for homotopically constant zigzags | `ZigzagConstantTelescope.lean` | done |
 | `P (a n) ⟶ P (b n)` is a cofibration for Reedy cofibrant `P` | `ZigzagConstantTelescope.lean` | done |
 | T0 (choice independence) | `ZigzagChoice.lean` | done |

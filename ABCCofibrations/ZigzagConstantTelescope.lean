@@ -392,7 +392,9 @@ variable (M : Type u) [Category.{v} M] [CategoryWithCofibrations M]
 cofibrant zigzag `P` with a levelwise weak equivalence `r : P ⟶ const A`, the
 induced map `colim P ⟶ A` is a weak equivalence. Equivalently, the telescope of
 the constant sequence at `A` is weakly equivalent to `A`. CF6 implies it
-(`constantTelescopeAxiom_of_sequential`); whether CF1–CF5 do is open. -/
+(`constantTelescopeAxiom_of_sequential`). CF1–CF5 imply it when the weak equivalences
+are saturated (`Zigzag.constantTelescopeAxiom_of_saturated` in
+`ConstantTelescopeProof.lean`). -/
 def ConstantTelescopeAxiom : Prop :=
   ∀ (A : M) (P : Zigzag ⥤ M) [∀ d, HasColimit (latchingDiagram P d)] [HasColimit P]
     (r : P ⟶ (Functor.const Zigzag).obj A),

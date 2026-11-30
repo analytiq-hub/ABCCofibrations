@@ -163,7 +163,13 @@ def legθ : legInclusion (deg := deg) n ⋙ legH n ≅ 𝟭 _ :=
         exact hom_ext' (by simp) })
     (fun f ↦ by
       apply CostructuredArrow.hom_ext
-      exact hom_ext' (by simp [legH]; exact (Category.id_comp _).symm))
+      exact hom_ext' (by
+        simp only [legH, CostructuredArrow.mk_left, Functor.comp_obj,
+          CostructuredArrow.map_obj_left, Functor.id_obj, Functor.comp_map,
+          CostructuredArrow.map_map_left, CostructuredArrow.comp_left,
+          CostructuredArrow.homMk_left, mkHom_comp, Category.comp_id, mkHom_hom_fst,
+          Functor.id_map, ObjectProperty.FullSubcategory.comp_hom, prod_comp]
+        exact (Category.id_comp _).symm))
 
 end Legs
 

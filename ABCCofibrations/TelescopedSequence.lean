@@ -125,8 +125,9 @@ omit [CategoryWithCofibrations M] [CategoryWithWeakEquivalences M] [HasInitial M
 theorem baseSeqι_naturality {σ τ : E} (g : σ ⟶ τ) (n : ℕ) (hσ : deg σ ≤ n) (hτ : deg τ ≤ n) :
     ((toBase deg).leftKanExtension X).map g ≫ baseSeqι X τ n hτ = baseSeqι X σ n hσ :=
   colimit.w ((degreeBelow deg (n + 1)).ι ⋙ (toBase deg).leftKanExtension X)
-    (ObjectProperty.homMk g : (⟨σ, Nat.lt_succ_of_le hσ⟩ : (degreeBelow deg (n + 1)).FullSubcategory)
-      ⟶ ⟨τ, Nat.lt_succ_of_le hτ⟩)
+    (ObjectProperty.homMk g :
+      (⟨σ, Nat.lt_succ_of_le hσ⟩ : (degreeBelow deg (n + 1)).FullSubcategory) ⟶
+        ⟨τ, Nat.lt_succ_of_le hτ⟩)
 
 omit [CategoryWithCofibrations M] [CategoryWithWeakEquivalences M] [HasInitial M]
   [ABCPrecofibrationCategory M] in

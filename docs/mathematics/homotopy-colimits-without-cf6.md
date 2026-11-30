@@ -374,6 +374,8 @@ proceeds separately.
 | T3c ⇒ T3 (homotopically constant zigzags) | `ZigzagHomotopicallyConstant.lean` | done |
 | Restriction along open embeddings (isomorphisms of categories, zigzag shifts) preserves Reedy structures | `ReedyEmbedding.lean` | done |
 | Tail lemmas: shift comparison, and T3 for eventually constant zigzags | `ZigzagTails.lean` | done |
+| Deformation lemma for open embeddings; Kan maps as comma colimit maps | `DeformationColimits.lean` | done |
+| Right legs of telescopes of restricted diagrams are weak equivalences | `TelescopedRightLegs.lean` | done |
 | P4 (steps 3–6 of §6, "Status of P4") | | in progress |
 | P4 (Lemma K′ up to shift, assuming T3c) | | planned |
 | 9.5.4′–9.6.3′ | | planned |

@@ -196,3 +196,4 @@ import ABCCofibrations.DeformationColimits
 import ABCCofibrations.ZigzagHomotopicallyConstant
 import ABCCofibrations.ReedyEmbedding
 import ABCCofibrations.ZigzagTails
+import ABCCofibrations.TelescopedRightLegs

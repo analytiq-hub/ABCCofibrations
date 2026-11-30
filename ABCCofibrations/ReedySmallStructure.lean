@@ -62,34 +62,44 @@ theorem IsReedyFibration.fibration_app_small
   obtain ⟨h₁, h₂⟩ := IsReedyCofibration.cofibration_app_small h5 h6 hf (Opposite.op d)
   exact ⟨(fibration_unop_iff _).2 h₁, (cofibration_op_iff _).1 h₂⟩
 
-section Pushouts
-variable {D : Type w} [SmallCategory D] [IsDirect D] {M : Type u} [Category.{v} M]
+section PushoutsOf
+variable {D : Type w} [SmallCategory D] {M : Type u} [Category.{v} M]
   [CategoryWithCofibrations M] [CategoryWithWeakEquivalences M] [HasInitial M]
-  [ABCCofibrationCategory.{w} M]
+  [ABCPrecofibrationCategory M]
+
+variable (D M) in
+/-- Reedy cofibrations induce cofibrations of latching objects and of values.
+This is Corollary 9.3.6(1). It holds for arbitrary small direct categories under
+CF5–CF6, and for bounded-degree direct categories under CF5(1) alone. -/
+def ReedyCofibrationsArePointwise : Prop :=
+  ∀ {X Y : D ⥤ M} [∀ e, HasColimit (latchingDiagram X e)]
+    [∀ e, HasColimit (latchingDiagram Y e)] {f : X ⟶ Y}, IsReedyCofibration f →
+      ∀ d, Cofibration (latchingObjMap f d) ∧ Cofibration (f.app d)
+
+variable (hcof : ReedyCofibrationsArePointwise D M)
+include hcof
 /-- Pushouts of Reedy cofibrations exist pointwise. -/
-lemma hasPushout_app_small {A B C : D ⥤ M} [∀ e, HasColimit (latchingDiagram A e)]
+lemma hasPushout_app_of {A B C : D ⥤ M} [∀ e, HasColimit (latchingDiagram A e)]
     [∀ e, HasColimit (latchingDiagram B e)] [∀ e, HasColimit (latchingDiagram C e)]
     {i : A ⟶ B} (f : A ⟶ C) (hi : IsReedyCofibration i) (hC : IsReedyCofibrant C) (e : D) :
     HasPushout (i.app e) (f.app e) := by
   have := hi.1.isCofibrant_obj e
   have := hC.isCofibrant_obj e
-  have := (hi.cofibration_app_small ABCCofibrationCategory.coproductCofibrationAxiom
-    ABCCofibrationCategory.sequentialCofibrationAxiom e).2
+  have := (hcof hi e).2
   exact hasPushout _ _
 
 /-- **Theorem 9.2.4(1)(a)**, the pushout axiom CF3(1). The pushout of a Reedy
 cofibration along a map to a Reedy cofibrant diagram is a Reedy cofibration. -/
-theorem IsReedyCofibration.isPushout_small {A B C E : D ⥤ M} [∀ e, HasColimit (latchingDiagram A e)]
+theorem IsReedyCofibration.isPushout_of {A B C E : D ⥤ M} [∀ e, HasColimit (latchingDiagram A e)]
     [∀ e, HasColimit (latchingDiagram B e)] [∀ e, HasColimit (latchingDiagram C e)]
     {i : A ⟶ B} {f : A ⟶ C} {g : B ⟶ E} {j : C ⟶ E} (sq : IsPushout i f g j)
     (hi : IsReedyCofibration i) (hC : IsReedyCofibrant C) :
     ∃ (_ : ∀ e, HasColimit (latchingDiagram E e)), IsReedyCofibration j := by
-  have hT (e : D) := isPushout_app sq (hasPushout_app_small f hi hC) e
+  have hT (e : D) := isPushout_app sq (hasPushout_app_of hcof f hi hC) e
   have hLP (d : D) : HasPushout (latchingObjMap i d) (latchingObjMap f d) := by
     have := (hi.1 d).1
     have := (hC d).1
-    have := (hi.cofibration_app_small ABCCofibrationCategory.coproductCofibrationAxiom
-      ABCCofibrationCategory.sequentialCofibrationAxiom d).1
+    have := (hcof hi d).1
     exact hasPushout _ _
   have hL (d : D) := colimit_isPushout_of_pointwise (α := latchingNat i d) (β := latchingNat f d)
     (γ := latchingNat g d) (δ := latchingNat j d) (fun k ↦ hT k.obj.left)
@@ -107,8 +117,7 @@ theorem IsReedyCofibration.isPushout_small {A B C E : D ⥤ M} [∀ e, HasColimi
     obtain ⟨hLC, hiC⟩ := hC d
     have := hi.1.isCofibrant_obj d
     have := hC.isCofibrant_obj d
-    obtain ⟨hLi, hid⟩ := hi.cofibration_app_small ABCCofibrationCategory.coproductCofibrationAxiom
-      ABCCofibrationCategory.sequentialCofibrationAxiom d
+    obtain ⟨hLi, hid⟩ := hcof hi d
     have hLj : Cofibration (latchingObjMap j d) := cofibration_of_isPushout hA
     have : HasPushout (latchingObjMap j d) (latchingMap C d) := hasPushout _ _
     have h₁₂ : latchingObjMap i d ≫ latchingMap B d = latchingMap A d ≫ i.app d :=
@@ -133,20 +142,58 @@ theorem IsReedyCofibration.isPushout_small {A B C E : D ⥤ M} [∀ e, HasColimi
 
 /-- CF3(2) for arbitrary small Reedy diagrams: a pushout of a pointwise
 weak equivalence along a Reedy cofibration is a pointwise weak equivalence. -/
-theorem IsReedyCofibration.weakEquivalence_isPushout_small
+theorem IsReedyCofibration.weakEquivalence_isPushout_of
     {A B C E : D ⥤ M} [∀ e, HasColimit (latchingDiagram A e)]
     [∀ e, HasColimit (latchingDiagram B e)] [∀ e, HasColimit (latchingDiagram C e)]
     {i : A ⟶ B} {f : A ⟶ C} {g : B ⟶ E} {j : C ⟶ E} (sq : IsPushout i f g j)
     (hi : IsReedyCofibration i) (hC : IsReedyCofibrant C)
     (hw : ∀ d, WeakEquivalence (i.app d)) : ∀ d, WeakEquivalence (j.app d) := by
   intro d
-  have hT := isPushout_app sq (hasPushout_app_small f hi hC) d
+  have hT := isPushout_app sq (hasPushout_app_of hcof f hi hC) d
   have := hi.1.isCofibrant_obj d
   have := hC.isCofibrant_obj d
-  have := (hi.cofibration_app_small ABCCofibrationCategory.coproductCofibrationAxiom
-    ABCCofibrationCategory.sequentialCofibrationAxiom d).2
+  have := (hcof hi d).2
   have := hw d
   exact weakEquivalence_of_isPushout hT
+
+end PushoutsOf
+
+section Pushouts
+variable {D : Type w} [SmallCategory D] [IsDirect D] {M : Type u} [Category.{v} M]
+  [CategoryWithCofibrations M] [CategoryWithWeakEquivalences M] [HasInitial M]
+  [ABCCofibrationCategory.{w} M]
+
+/-- Corollary 9.3.6(1) in the form used by the pushout lemmas. -/
+theorem reedyCofibrationsArePointwise_small : ReedyCofibrationsArePointwise D M :=
+  fun hf d ↦ hf.cofibration_app_small ABCCofibrationCategory.coproductCofibrationAxiom
+    ABCCofibrationCategory.sequentialCofibrationAxiom d
+
+/-- Pushouts of Reedy cofibrations exist pointwise. -/
+lemma hasPushout_app_small {A B C : D ⥤ M} [∀ e, HasColimit (latchingDiagram A e)]
+    [∀ e, HasColimit (latchingDiagram B e)] [∀ e, HasColimit (latchingDiagram C e)]
+    {i : A ⟶ B} (f : A ⟶ C) (hi : IsReedyCofibration i) (hC : IsReedyCofibrant C) (e : D) :
+    HasPushout (i.app e) (f.app e) :=
+  hasPushout_app_of reedyCofibrationsArePointwise_small f hi hC e
+
+/-- **Theorem 9.2.4(1)(a)**, the pushout axiom CF3(1). The pushout of a Reedy
+cofibration along a map to a Reedy cofibrant diagram is a Reedy cofibration. -/
+theorem IsReedyCofibration.isPushout_small {A B C E : D ⥤ M}
+    [∀ e, HasColimit (latchingDiagram A e)]
+    [∀ e, HasColimit (latchingDiagram B e)] [∀ e, HasColimit (latchingDiagram C e)]
+    {i : A ⟶ B} {f : A ⟶ C} {g : B ⟶ E} {j : C ⟶ E} (sq : IsPushout i f g j)
+    (hi : IsReedyCofibration i) (hC : IsReedyCofibrant C) :
+    ∃ (_ : ∀ e, HasColimit (latchingDiagram E e)), IsReedyCofibration j :=
+  IsReedyCofibration.isPushout_of reedyCofibrationsArePointwise_small sq hi hC
+
+/-- CF3(2) for arbitrary small Reedy diagrams: a pushout of a pointwise
+weak equivalence along a Reedy cofibration is a pointwise weak equivalence. -/
+theorem IsReedyCofibration.weakEquivalence_isPushout_small
+    {A B C E : D ⥤ M} [∀ e, HasColimit (latchingDiagram A e)]
+    [∀ e, HasColimit (latchingDiagram B e)] [∀ e, HasColimit (latchingDiagram C e)]
+    {i : A ⟶ B} {f : A ⟶ C} {g : B ⟶ E} {j : C ⟶ E} (sq : IsPushout i f g j)
+    (hi : IsReedyCofibration i) (hC : IsReedyCofibrant C)
+    (hw : ∀ d, WeakEquivalence (i.app d)) : ∀ d, WeakEquivalence (j.app d) :=
+  IsReedyCofibration.weakEquivalence_isPushout_of reedyCofibrationsArePointwise_small sq hi hC hw
 
 end Pushouts
 

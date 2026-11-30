@@ -93,24 +93,37 @@ Using CF1–CF5 only, the following finite facts hold.
   to cofibrations, and levelwise weak equivalences between Reedy cofibrant
   diagrams to weak equivalences. $Z$ has degrees below 2, so this is the
   bounded theory of §1.
-- **T2 (subsequences and interleavings).** Group the pieces of $Z$ in pairs.
-  This gives a strict isomorphism between $\operatorname{Tel}(Y)$ and the
-  telescope of the subsequence $(Y_{2k})$, with cylinders
-  $\operatorname{Cyl}_{2k}\cup_{Y_{2k+1}}\operatorname{Cyl}_{2k+1}$. These are
-  valid cylinders for $Y_{2k}\to Y_{2k+2}$, since
-  $Y_{2k+1}\rightarrowtail\operatorname{Cyl}_{2k}$ is a trivial cofibration.
-  Applying this to the merged sequence of an interleaving
-  ($f_n\colon Y_n\to Y'_n$, $g_n\colon Y'_n\to Y_{n+1}$, $g_nf_n=\Phi^Y_n$,
-  $f_{n+1}g_n=\Phi^{Y'}_n$), and collapsing the cylinders of the $f_n$, shows
-  that $\operatorname{Tel}(f)$ is a weak equivalence. A special case is the
-  **shift lemma**: $\operatorname{Tel}(\Phi)\colon\operatorname{Tel}(Y)\to
-  \operatorname{Tel}(Y[1])$ is a weak equivalence for every sequence $Y$, with
-  $g_n=1$.
+- **T0 (choice independence).** Call a map $\varphi\colon P\to Q$ of Reedy
+  cofibrant $Z$-diagrams a *lift* of $f\colon G\to G'$ if there are levelwise
+  weak equivalences $r\colon P\to G$ and $s\colon Q\to G'$ with
+  $\varphi s=rf$. For two lifts of the same $f$, the maps
+  $\operatorname{colim}\varphi$ are weak equivalences together. Proof: first
+  replace the targets. Factor both lifts as Reedy cofibrations, take their
+  pushout, and factor its map to $G'$; T1 and 2-out-of-3 finish. To replace the
+  sources, map both into a common presentation of $G$, built from their
+  coproduct by one factorization.
+- **T2 (shift lemma).** For a sequence $Y$ of cofibrant objects, every lift of
+  the structure maps $\Phi\colon\pi^*Y\to\pi^*(Y[1])$ induces a weak
+  equivalence $\operatorname{Tel}(Y)\to\operatorname{Tel}(Y[1])$. By T0 it is
+  enough to exhibit one lift. Choose cylinders $C_n$ for $\Phi_n$ and $I_n$ for
+  $1_{Y_n}$, and set
+  - $P(a_n)=Y_n$ and $P(b_n)=D_n=C_n\cup_{Y_{n+1}}I_{n+1}$, a presentation of $Y$;
+  - $R(a_n)=C_n$ and $R(b_n)=E_n=C_n\cup I_{n+1}\cup C_{n+1}$, a presentation of $Y[1]$.
+
+  Both are pushouts of $Y_{n+1}\sqcup Y_{n+1}\rightarrowtail I_{n+1}$ along maps out of
+  coproducts, so their latching maps are cofibrations by CF3. The lift
+  $P\to R$ (the left end $Y_n\to C_n$, and $D_n\to E_n$) regroups the same
+  pieces, and its colimit is an *isomorphism*. A second pushout presentation
+  $E_n=D_n\cup_{Y_{n+1}}C_{n+1}$, from pasting, gives both the weak equivalence
+  $E_n\to Y_{n+2}$ and the inverse map.
+
+  The subsequence and interleaving statements sketched in an earlier version of
+  this note are not needed, and have not been formalized.
 - **Tail inclusion.** $\operatorname{Tel}(Y[1])\to\operatorname{Tel}(Y)$ is a
   weak equivalence. It is the pushout of the trivial cofibration
   $Y_1\rightarrowtail\operatorname{Cyl}_0$.
 
-T2 is checked by hand here, not in Lean.
+T0 and T2 are formalized (§8).
 
 ## 4. The telescoped resolution $\tilde E$
 
@@ -293,7 +306,10 @@ proceeds separately.
 | T3c as a hypothesis (`ConstantTelescopeAxiom`), and CF6 ⇒ T3c | `ZigzagConstantTelescope.lean` | done |
 | CF6 ⇒ T3 for homotopically constant zigzags | `ZigzagConstantTelescope.lean` | done |
 | `P (a n) ⟶ P (b n)` is a cofibration for Reedy cofibrant `P` | `ZigzagConstantTelescope.lean` | done |
-| T2, tail inclusion, shift lemma | | planned |
+| T0 (choice independence) | `ZigzagChoice.lean` | done |
+| T2 (shift lemma) | `ZigzagShift.lean` | done |
+| Reedy CF3 for bounded degree without CF6 | `ReedyBoundedPointwise.lean`, `ReedySmallStructure.lean` | done |
+| Tail inclusion | | planned (if needed) |
 | CF5 for the saturated structure (rest of Thm. 7.2.8(1)) | | planned |
 | Conservation (Thm. 9.7.1) without CF6 | | planned |
 | $\tilde E$, P1–P3 (Fubini–Reedy) | | planned |

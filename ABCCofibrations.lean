@@ -187,3 +187,4 @@ import ABCCofibrations.ZigzagConstantTelescope
 import ABCCofibrations.ReedyBoundedPointwise
 import ABCCofibrations.ZigzagDiagrams
 import ABCCofibrations.ZigzagChoice
+import ABCCofibrations.ZigzagShift

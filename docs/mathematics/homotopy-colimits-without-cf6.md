@@ -241,15 +241,29 @@ needed.
   by one pushout along a sum of trivial cofibrations, which is trivial by
   CF5(2). Making the fillers strict is the part not yet worked out.
 
-**A second CF6 dependency: two out of six.** Step 5 of Lemma K uses
-`weakEquivalence_of_twoOutOfSix`. That lemma goes through saturation of the
-weak equivalences (Lemma 7.2.2, Thm. 7.2.3), and the library proves saturation
-with a sequence and CF6 (`weakEquivalence_of_cofibration_of_isIso`, which
-needs `SequentialCofibrationAxiom` and `TrivialSequentialAxiom`). So
-Lemma K up to shift also needs either 2-out-of-6 for the weak equivalences or
-a CF6-free proof of saturation. The saturation proof uses the colimit of a
-sequence of cofibrations in the same way as T3c, so a telescope version
-relative to T3c is plausible. This has not been checked.
+**Two out of six: work in the saturated structure.** Step 5 of Lemma K uses
+`weakEquivalence_of_twoOutOfSix`, which the library proves through saturation
+of $W$ (Thm. 7.2.3), and that proof uses CF6. This is not a real obstruction.
+By Thm. 7.2.8(1) (Cisinski), $(M,\bar W,\mathrm{Cof})$ is a CF1–CF5 cofibration
+category whenever $(M,W,\mathrm{Cof})$ is. Its weak equivalences $\bar W$
+satisfy 2-out-of-6, since they are the maps inverted in $\operatorname{ho}M$,
+and $\operatorname{ho}(M,\bar W)=\operatorname{ho}(M,W)$. So the whole
+construction runs in the saturated structure. This requires three things:
+
+1. The CF5 half of 7.2.8(1) in Lean. `saturated_precofibrationCategory` gives
+   only CF1–CF4. CF5(1) is immediate; CF5(2) follows from Lemma 7.2.1
+   (`HomotopyIsomorphisms.lean`) applied summandwise.
+2. Assume T3c for $\bar W$, i.e. `ConstantTelescopeAxiom (Saturated M)`. CF6
+   still implies it, since under CF6 $W=\bar W$ (Thm. 7.2.3). Whether T3c for $W$
+   implies T3c for $\bar W$ is not known here.
+3. The construction yields homotopy colimits on
+   $\operatorname{ho}(M^D,\bar W^D)$. To identify this with
+   $\operatorname{ho}(M^D,W^D)$, pointwise $\bar W$-maps must be invertible in
+   $\operatorname{ho}(M^D,W^D)$: the conservation property, Thm. 9.7.1. For
+   direct $D$, the paper's induction on degree with Lemma 7.2.1 should need no
+   CF6. For general $D$ it goes through the resolution (Thm. 9.5.8), and must
+   be redone with $\tilde E$. Alternatively, state the results for
+   $D\mapsto\operatorname{ho}(M^D,\bar W^D)$.
 
 **Recommended formal route.** State T3c as a named hypothesis
 (`ConstantTelescopeAxiom`), prove that CF6 implies it, and develop §§4–5
@@ -280,7 +294,8 @@ proceeds separately.
 | CF6 ⇒ T3 for homotopically constant zigzags | `ZigzagConstantTelescope.lean` | done |
 | `P (a n) ⟶ P (b n)` is a cofibration for Reedy cofibrant `P` | `ZigzagConstantTelescope.lean` | done |
 | T2, tail inclusion, shift lemma | | planned |
-| 2-out-of-6 or saturation without CF6 | | open |
+| CF5 for the saturated structure (rest of Thm. 7.2.8(1)) | | planned |
+| Conservation (Thm. 9.7.1) without CF6 | | planned |
 | $\tilde E$, P1–P3 (Fubini–Reedy) | | planned |
 | P4 (Lemma K′ up to shift, assuming T3c) | | planned |
 | 9.5.4′–9.6.3′ | | planned |

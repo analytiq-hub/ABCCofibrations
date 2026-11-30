@@ -236,7 +236,7 @@ $(\tilde E,q)$ in place of $(\Delta'D,p_t)$:
    functor of small categories and $\mathbb L\operatorname{colim}^u\dashv
    \operatorname{ho}u^*$.
 
-## 6. The open step: the constant telescope lemma
+## 6. The constant telescope lemma (T3c)
 
 **Why Lemma K′ does not apply directly.** Lemma K′
 (`weakEquivalence_colimit_ι_of_weakContraction`) uses the contraction
@@ -412,6 +412,213 @@ relative to it. The main theorem then reads "CF1–CF5 and T3c imply homotopy
 colimits for all small diagrams", and the investigation of CF1–CF5 ⇒ T3c
 proceeds separately.
 
+## 6A. A proof of T3c from CF1–CF5 (draft, not yet formalized)
+
+This section proves T3c in the saturated structure, using CF1–CF5 only. It is
+a paper proof; the Lean formalization is planned. The weak equivalences are
+assumed saturated: a map is a weak equivalence iff it becomes invertible in
+$\operatorname{ho}M$. All objects below are cofibrant.
+
+### 6A.1 Reduction to the standard telescope
+
+Fix a cofibrant $A$ and a cylinder $A\sqcup A\rightarrowtail C\xrightarrow{p}A$
+with ends $i_0,i_1$. Both ends are trivial cofibrations. The *standard
+telescope* is the Reedy cofibrant zigzag $S=S(A,C)$ with $S(a_n)=A$,
+$S(b_n)=C$, $S(a_n\to b_n)=i_0$ and $S(a_{n+1}\to b_n)=i_1$. Write
+$T=\operatorname{colim}S$, with legs $\iota_n\colon A\to T$ and
+$c_n\colon C\to T$, and $\nabla\colon T\to A$ for the map induced by
+$S\to\operatorname{const}A$ ($\mathrm{id}$ at $a_n$, $p$ at $b_n$). Then
+$\nabla\iota_0=1_A$.
+
+**Claim.** $\nabla$ is a weak equivalence.
+
+*Reduction of T3c to the claim.* Let $P$ be Reedy cofibrant with a levelwise
+weak equivalence $r\colon P\to\operatorname{const}A$. Factor
+$P\sqcup S\to\operatorname{const}A$ as a Reedy cofibration
+$P\sqcup S\rightarrowtail Q$ followed by a levelwise weak equivalence
+$Q\to\operatorname{const}A$ (bounded Reedy theory, CF5). Then $P\to Q$ and
+$S\to Q$ are levelwise weak equivalences between Reedy cofibrant zigzags, so
+they induce weak equivalences of colimits (bounded Reedy theory, no T3c). The
+three maps $\operatorname{colim}P,\operatorname{colim}Q,\operatorname{colim}S\to
+A$ are compatible, so 2-out-of-3 transfers the claim from $S$ to $P$.
+
+*Reduction of the claim.* Since $\nabla\iota_0=1$, $\gamma(\iota_0)$ is a split
+monomorphism in $\operatorname{ho}M$. It is enough to show
+$\gamma(\iota_0\nabla)=1_T$: then $\gamma(\iota_0)$ and $\gamma(\nabla)$ are
+inverse, and $\nabla$ is a weak equivalence by saturation. The two maps
+$g=1_T$ and $g'=\iota_0\nabla$ satisfy, at every level,
+
+$$
+g\iota_n=\iota_n,\quad gc_n=c_n,\qquad g'\iota_n=\iota_0,\quad g'c_n=\iota_0p .
+$$
+
+### 6A.2 Two finite lemmas
+
+**Lemma F (finite telescopes).** Let $C^{(m)}$ be $m\ge1$ copies of $C$ glued end
+to end along copies of $A$, in any orientations. Its two ends give
+$A\sqcup A\rightarrowtail C^{(m)}$, and the map $q\colon C^{(m)}\to A$, equal to
+$p$ on each piece, is a weak equivalence. So $C^{(m)}$ is a cylinder of $A$.
+
+*Proof.* Induction on $m$. Gluing one more copy of $C$ along an end is a
+pushout of the trivial cofibration $i_0$ or $i_1$, hence a trivial cofibration;
+2-out-of-3 with $q$. $\square$
+
+**Lemma E (extension up to weak equivalence).** Let
+$j\colon L\rightarrowtail K$ be a cofibration of cofibrant objects and
+$k\colon L\to B$. If $\gamma(k)=\varphi\,\gamma(j)$ for some
+$\varphi\colon K\to B$ in $\operatorname{ho}M$, then there are a trivial
+cofibration $t\colon B\rightarrowtail B'$ and a map $\bar k\colon K\to B'$ with
+$\bar kj=tk$.
+
+*Proof.* Assume $B$ cofibrant (the case needed below). First, any map
+$X\to B$ in $\operatorname{ho}M$ out of a cofibrant $X$ has the form
+$\gamma(t)^{-1}\gamma(f)$ with $t\colon B\rightarrowtail B_1$ a *trivial
+cofibration*. Start from a fraction $\gamma(s)^{-1}\gamma(f_0)$ with $s$ a weak
+equivalence. Factor $(s,f_0)\colon B\sqcup X\to B'$ as a cofibration
+$B\sqcup X\rightarrowtail B_1$ followed by a weak equivalence $w$. Then
+$t\colon B\rightarrowtail B_1$ is a cofibration, a weak equivalence by
+2-out-of-3, and $\gamma(t)^{-1}\gamma(f)=\gamma(s)^{-1}\gamma(f_0)$, where
+$f\colon X\to B_1$ is the other component. Equally, a left homotopy after a
+weak equivalence can be moved to a left homotopy after a trivial cofibration.
+
+Now write $\varphi=\gamma(s)^{-1}\gamma(k_1)$ with $k_1\colon K\to B_1$ and
+$s\colon B\rightarrowtail B_1$ a trivial cofibration. Then
+$\gamma(sk)=\gamma(k_1j)$, so after a further trivial cofibration $s'$ the maps
+$s'sk$ and $s'k_1j$ are left homotopic through some cylinder $Z$ of $L$. Factor $(K\sqcup K)\cup_{L\sqcup L}Z\to K$ as a
+cofibration $\rightarrowtail Z_K$ followed by a weak equivalence. This gives a
+cylinder of $K$ restricting to $Z$, and $K\cup_{L}Z\rightarrowtail Z_K$ (gluing
+at the end carrying $s'k_1$) is a trivial cofibration by the gluing lemma.
+Push the target out along it to extend the homotopy to $Z_K$. Its other end is
+$\bar k$. Every target change is a trivial cofibration ($s$, $s'$, and a pushout
+of a trivial cofibration), so the composite $t$ is one. $\square$
+
+Neither lemma uses CF5 or CF6.
+
+### 6A.3 A cylinder of $T$ adapted to $g$ and $g'$
+
+Left homotopies through a cylinder of $T$ give equalities in
+$\operatorname{ho}M$. Choose a cylinder of the *zigzag* $S$, level by level, as
+follows.
+
+* At $a_n$, take the long cylinder $C^{(n+1)}$ (Lemma F) and the strict
+  homotopy
+
+  $$
+  K_n=\bar c_{n-1}\cdots\bar c_0\,(\iota_0p)\colon C^{(n+1)}\to T ,
+  $$
+
+  meaning: the reversed segments $c_{n-1},\dots,c_0$ followed by one constant
+  piece. It runs from $\iota_n=g\iota_n$ to $\iota_0=g'\iota_n$. It is a
+  strict map: the pieces agree at the gluing points.
+
+* At $b_n$, the relative latching object of $S\sqcup S\to\operatorname{Cyl}S$
+  is the *square boundary*
+
+  $$
+  \partial_n=(C\sqcup C)\cup_{(A\sqcup A)\sqcup(A\sqcup A)}\bigl(C^{(n+1)}\sqcup C^{(n+2)}\bigr),
+  $$
+
+  with bottom and top the two copies of $S(b_n)=C$, and sides the cylinders at
+  $a_n$ and $a_{n+1}$. Its latching map $\lambda\colon\partial_n\to C$ is the
+  identity on bottom and top, $i_0q$ on the left side, and $i_1q$ on the right
+  side. Factor $\lambda$ as a cofibration $j_n\colon\partial_n\rightarrowtail
+  E_n$ followed by a weak equivalence $\varepsilon_n\colon E_n\to C$ (CF4).
+
+This is a Reedy cofibration $S\sqcup S\rightarrowtail\operatorname{Cyl}S$
+followed by a levelwise weak equivalence $\operatorname{Cyl}S\to S$, whose
+composite is the fold. Hence $C_T=\operatorname{colim}\operatorname{Cyl}S$ is a
+cylinder of $T$: $T\sqcup T\rightarrowtail C_T$ is a cofibration and
+$C_T\to T$ is a weak equivalence (bounded Reedy theory, no T3c).
+
+### 6A.4 The fillers
+
+To define a homotopy $H\colon C_T\to T''$ from $tg$ to $tg'$, give $tK_n$ at
+$a_n$ and, at $b_n$, an extension $F_n\colon E_n\to T''$ of the map
+$k_n\colon\partial_n\to T$ given by
+
+$$
+\text{bottom: }c_n,\qquad\text{top: }\iota_0p,\qquad\text{left: }K_n,\qquad
+\text{right: }K_{n+1}.
+$$
+
+These agree at the four corners: $\iota_n$, $\iota_{n+1}$, $\iota_0$, $\iota_0$.
+
+**Key observation: the loop factors through a finite telescope.** Let
+$Y_n=C^{(n+2)}$ be the domain of $K_{n+1}$, with $q\colon Y_n\to A$ the weak
+equivalence of Lemma F. Define a strict map $\kappa_n\colon\partial_n\to Y_n$:
+
+* right side $\mapsto$ the identity of $Y_n$;
+* left side $\mapsto$ the inclusion of the last $n+1$ pieces
+  $\bar c_{n-1}\cdots\bar c_0(\iota_0p)$;
+* bottom $\mapsto$ the first piece (the reversed $c_n$), with its ends matched;
+* top $\mapsto$ the constant map $C\xrightarrow{p}A\xrightarrow{e}Y_n$ at the far
+  end $e$ of $Y_n$.
+
+The corners match, so $\kappa_n$ is well defined. By construction
+
+$$
+k_n=K_{n+1}\kappa_n,\qquad q\kappa_n=p\,\varepsilon_n\,j_n
+$$
+
+(both sides of the second identity are $p$ on every piece). Since $q$ is
+invertible in $\operatorname{ho}M$,
+
+$$
+\gamma(k_n)=\gamma(K_{n+1})\,\gamma(q)^{-1}\gamma(q\kappa_n)
+=\bigl[\gamma(K_{n+1})\gamma(q)^{-1}\gamma(p\varepsilon_n)\bigr]\gamma(j_n).
+$$
+
+So $\gamma(k_n)$ factors through $\gamma(j_n)$. Lemma E gives a trivial
+cofibration $t_n\colon T\rightarrowtail T_n$ and $F_n\colon E_n\to T_n$ with
+$F_nj_n=t_nk_n$.
+
+No 2-cells and no groupoid laws are needed. Topologically, the boundary loop
+of the square lies in a tree (a long interval) times $A$, which is
+contractible over $A$. Choosing the vertex homotopies as long cylinders makes
+this visible strictly, through $\kappa_n$.
+
+### 6A.5 Gluing with CF5
+
+The fillers are independent of each other. By CF5,
+$\coprod_nt_n\colon\coprod_nT\rightarrowtail\coprod_nT_n$ is a trivial
+cofibration. Its pushout along the fold $\coprod_nT\to T$ is a trivial
+cofibration $t\colon T\rightarrowtail T''$, with maps $u_n\colon T_n\to T''$
+and $u_nt_n=t$. Define $H\colon C_T\to T''$ by $tK_n$ at $a_n$ and $u_nF_n$ at
+$b_n$. These agree on the sides, because $u_nF_n$ restricts to
+$u_nt_nK_n=tK_n$ and $u_nt_nK_{n+1}=tK_{n+1}$. The ends of $H$ are $tg$ and
+$tg'$. So $\gamma(t)=\gamma(tg)=\gamma(tg')$, and therefore
+$\gamma(\iota_0\nabla)=1$. This proves the claim, and with it T3c. $\square$
+
+### 6A.6 Axioms used
+
+| Step | Axioms |
+|---|---|
+| Lemma F, Lemma E, the fillers $F_n$ | CF1–CF4 |
+| Reedy factorizations and colimits over $Z$ | CF1–CF4, CF5(1) (bounded Reedy theory) |
+| Gluing all fillers in one target | CF5(1), CF5(2) |
+| $\gamma(\iota_0\nabla)=1\Rightarrow\nabla\in W$ | saturation |
+
+No sequential colimit is formed. The only infinite construction is one
+pushout along a countable coproduct. The naive inductive construction (extend
+the homotopy one segment at a time) would change the target infinitely often
+in sequence, which is exactly what CF6 provides. Defining all vertex homotopies
+at once, as long cylinders, removes the dependence between steps.
+
+### 6A.7 Lean plan
+
+1. Lemma F (finite telescopes of cylinders), by induction with the gluing
+   lemma.
+2. Lemma E, from the fraction and left-homotopy criteria for cofibrant sources
+   (`AmbientHomotopyFractions`, `CofibrantApproximationHomotopy`) and a
+   relative cylinder.
+3. Countable target gluing via CF5.
+4. The standard telescope, the zigzag $\operatorname{Cyl}S$ built from
+   $C^{(n+1)}$ and $E_n$, the maps $K_n$ and $\kappa_n$, and the homotopy $H$.
+5. The reduction of `ConstantTelescopeAxiom` to the standard telescope.
+
+Then `ConstantTelescopeAxiom M` holds for every saturated precofibration
+category with CF5, and the hypothesis `hT` can be discharged throughout.
+
 ## 7. Differences from the paper
 
 - The paper assumes CF1–CF6 and uses $\Delta'D$. This plan assumes CF1–CF5,
@@ -435,6 +642,7 @@ proceeds separately.
 | Zigzag $Z$, degree, $\pi\colon Z\to\omega$ | `Zigzag.lean` | done |
 | T1 for $Z$ (existence, cofibrancy, homotopy invariance, CF1–CF5) | `Zigzag.lean` | done |
 | T3c as a hypothesis (`ConstantTelescopeAxiom`), and CF6 ⇒ T3c | `ZigzagConstantTelescope.lean` | done |
+| CF1–CF5 + saturation ⇒ T3c (§6A) | | paper proof written; Lean planned |
 | CF6 ⇒ T3 for homotopically constant zigzags | `ZigzagConstantTelescope.lean` | done |
 | `P (a n) ⟶ P (b n)` is a cofibration for Reedy cofibrant `P` | `ZigzagConstantTelescope.lean` | done |
 | T0 (choice independence) | `ZigzagChoice.lean` | done |

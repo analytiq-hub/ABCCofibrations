@@ -308,7 +308,7 @@ over $C$, where $A$ *is* an endofunctor.
    weak equivalence: deform $(\mathrm{pr}\downarrow c)$ onto $\{c\}\times$(a
    tail of $Z$) using the terminal object of $C/c$ (step 1), then apply step 2
    to the tail.
-4. **Sequence presentation.** $\operatorname{Lan}_\pi X$ presents the strict
+4. **Sequence presentation (done,** `TelescopedSequence.lean`**).** $\operatorname{Lan}_\pi X$ presents the strict
    sequence $Y_n=\operatorname{colim}_{C^{\le n}}\bar X$ (with cofibrations
    $Y_n\rightarrowtail Y_{n+1}$). At $a_n$ this is homotopy invariance over
    $C^{\le n}$; at $b_n$ the right leg is a weak equivalence by step 1,
@@ -324,7 +324,7 @@ over $C$, where $A$ *is* an endofunctor.
    $(q\downarrow d)\cong T((p_t\downarrow d))$, which preserves degrees, so
    Reedy cofibrancy transfers.
 
-Steps 4–6 are planned, not yet formalized. Each uses only finite-height
+Steps 5–6 are planned, not yet formalized. Each uses only finite-height
 colimits, the tameness results, T0, T1, the shift lemma, T3c and the
 deformation lemma.
 
@@ -377,7 +377,8 @@ proceeds separately.
 | Deformation lemma for open embeddings; Kan maps as comma colimit maps | `DeformationColimits.lean` | done |
 | Right legs of telescopes of restricted diagrams are weak equivalences | `TelescopedRightLegs.lean` | done |
 | Telescopes over a terminal object; the base diagram $\operatorname{Lan}_{\mathrm{pr}}X$ and its unit (step 3) | `TelescopedTerminal.lean`, `TelescopedBase.lean` | done |
-| P4 (steps 4–6 of §6, "Status of P4") | | in progress |
+| The telescope presents the strict sequence $Y_n=\operatorname{colim}_{E^{\le n}}\bar X$ (step 4) | `TelescopedSequence.lean` | done |
+| P4 (steps 5–6 of §6, "Status of P4") | | in progress |
 | P4 (Lemma K′ up to shift, assuming T3c) | | planned |
 | 9.5.4′–9.6.3′ | | planned |
 

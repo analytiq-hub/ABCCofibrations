@@ -138,7 +138,7 @@ zigzag arrows $(\sigma,a_n)\to(\sigma,b_n)\leftarrow(\sigma,a_{n+1})$.
 |---|---|---|
 | P1 | $\tilde E$ is direct, and its latching categories are finite (faces of $\sigma$ times at most three objects of $Z$). So Reedy factorizations need only pushouts. | routine |
 | P2 | **Tameness.** For Reedy cofibrant $W$, $\operatorname{colim}_{\tilde E}W$ exists and is the telescope of the truncated colimits $\operatorname{colim}_{\Delta'D^{\le n}}W$. It preserves cofibrations, weak equivalences between Reedy cofibrant diagrams, and pushouts. | the Fubini–Reedy step is the left Kan extension along $\pi\colon\tilde E\to Z$: its comma categories $\pi^{-1}(Z_{\le z})$ have bounded degree, so 9.4.3(1)(a) holds with CF5 alone and $\operatorname{Lan}_\pi W$ is a Reedy cofibrant zigzag with the same colimit. Done for any direct $E$ (`Telescoped.exists_colimit`, `cofibration_colimMap`, `weakEquivalence_colimMap`); pushouts follow from colimits commuting with colimits |
-| P3 | $(q\downarrow d)\cong\tilde E(D\downarrow d)$, and $(q\downarrow d)\to\tilde E$ is a discrete fibration, so restriction preserves Reedy cofibrancy. | routine, as for $\Delta'D$ |
+| P3 | Each $(q\downarrow d)$ maps to $Z$ with comma categories of bounded degree, so it is tame like $T(E)$; restriction to $(q\downarrow d)$ preserves Reedy cofibrancy (`isReedyCofibrant_comma`). No isomorphism $(q\downarrow d)\cong T(\Delta'(D\downarrow d))$ is needed. | done |
 | P4 | **Key step.** For restricted Reedy cofibrant $X$, the map $X_{((d),a_0)}\to\operatorname{colim}_{(q\downarrow d)}X$ is a weak equivalence. | open, see §6 |
 
 ## 5. Canonicity, universal property and adjunction
@@ -278,6 +278,29 @@ construction runs in the saturated structure. This requires three things:
    be redone with $\tilde E$. Alternatively, state the results for
    $D\mapsto\operatorname{ho}(M^D,\bar W^D)$.
 
+**Status of P4 (2026-11-30).** Formalizing the up-to-shift argument shows a
+further obstruction. The contraction $A$ ("append $d$") does not extend to
+$(q\downarrow d)$, even up to shift: an object $(\sigma,b_n)$ with
+$\deg\sigma=n+1$ admits no arrow to any $(A\sigma,z)$, because $b_n$ is maximal
+in $Z$. Only the $a$-columns move: $A_n\colon(\sigma,a_n)\mapsto(A\sigma,b_n)$
+maps the column over $a_n$ into the sieve below $b_n$, with
+$\alpha\colon(\sigma,a_n)\to(A\sigma,b_n)$. A route through the existing tools:
+
+1. **A deformation lemma (generalizing Lemma K).** Let $F'\subset F$ be a sieve,
+   with $G\colon F\to F$, $H\colon F\to F'$, $H|_{F'}=1$, and
+   $1\Rightarrow G\Leftarrow\iota H$ agreeing on $F'$. If $Y$ is Reedy cofibrant
+   and inverts both transformations, then $\operatorname{colim}_{F'}Y\to
+   \operatorname{colim}_FY$ is a weak equivalence. Applied to the column over
+   $a_{n+1}$ inside the sieve below $b_n$ (with $G(x,z)=(x,b_n)$ and
+   $H(x,z)=(x,a_{n+1})$), it shows that the right legs of
+   $\operatorname{Lan}_\pi X$ are weak equivalences for restricted $X$.
+2. **Level-wise Lemma K′.** At each level, $A_n$ gives
+   $\rho_n\colon\operatorname{colim}W_n\to(\operatorname{Lan}_\pi X)(b_n)$
+   with the two identities of Lemma K′.
+3. **Assembly.** Combine the levels into lifts of zigzag maps, then apply T0,
+   the shift lemma and T3c. The difficulty is that the factorizations $W_n$ are
+   chosen level by level, and must be made coherent across $n$.
+
 **Recommended formal route.** State T3c as a named hypothesis
 (`ConstantTelescopeAxiom`), prove that CF6 implies it, and develop §§4–5
 relative to it. The main theorem then reads "CF1–CF5 and T3c imply homotopy
@@ -317,7 +340,10 @@ proceeds separately.
 | Telescope $T(E)$ of a direct $E$: direct; $\pi\colon T(E)\to Z$ has bounded commas | `TelescopedResolution.lean` | done |
 | P2 (existence): colimits of Reedy cofibrant $T(E)$-diagrams exist, are cofibrant, and are the telescope of $\operatorname{Lan}_\pi$ | `TelescopedResolution.lean` | done |
 | P2 (maps): colim over $T(E)$ sends Reedy cofibrations to cofibrations and levelwise weak equivalences of Reedy cofibrant diagrams to weak equivalences | `TelescopedResolution.lean` | done |
-| $\tilde E=T(\Delta'D)$, P1, P3 | | planned |
+| Tameness for any $\pi\colon Q\to Z$ with bounded commas (`TameOverZigzag`) | `TelescopedResolution.lean` | done |
+| P3: each $(q\downarrow d)$ is tame, hence 9.4.2(1)(a)–(c) for $q\colon T(E)\to E\to D$ | `TelescopedResolution.lean` | done |
+| $\tilde E=T(\Delta'D)$, $q$, and 9.4.2(1)(a)–(c) for it | `ResolutionTelescope.lean` | done |
+| P4 | | open (see §6, "Status of P4") |
 | P4 (Lemma K′ up to shift, assuming T3c) | | planned |
 | 9.5.4′–9.6.3′ | | planned |
 

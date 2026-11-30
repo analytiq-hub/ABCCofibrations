@@ -64,11 +64,14 @@ instance semiSimplex_isDirect : IsDirect SemiSimplexCategory where
       simpa using SimplexCategory.eq_id_of_mono
         (SemiSimplexCategory.toSimplexCategory.map f)
 
-/-- Every resolution category Δ′D is direct, independently of the arrows of D. -/
-instance resolution_isDirect (D : Type u) [Category.{v} D] :
-    IsDirect (SemisimplicialResolution D) where
-  exists_deg := by
-    refine ⟨fun x ↦ x.unop.obj.unop.len, fun {x y} f ↦ ?_⟩
+/-- The degree of Δ′D: the length of the underlying ordinal. -/
+def resolutionDeg (D : Type u) [Category.{v} D] (x : SemisimplicialResolution D) : ℕ :=
+  x.unop.obj.unop.len
+
+/-- The degree of Δ′D strictly increases along nonidentity maps. -/
+theorem resolutionDeg_cond (D : Type u) [Category.{v} D] {x y : SemisimplicialResolution D}
+    (f : x ⟶ y) :
+    resolutionDeg D x < resolutionDeg D y ∨ ∃ h : x = y, f = eqToHom h := by
     induction x using Opposite.rec with | _ x =>
       induction y using Opposite.rec with | _ y =>
         rcases x with @⟨a, x⟩
@@ -93,6 +96,11 @@ instance resolution_isDirect (D : Type u) [Category.{v} D] :
           apply Quiver.Hom.unop_inj
           apply Functor.Elements.Hom.ext
           exact hf
+
+/-- Every resolution category Δ′D is direct, independently of the arrows of D. -/
+instance resolution_isDirect (D : Type u) [Category.{v} D] :
+    IsDirect (SemisimplicialResolution D) where
+  exists_deg := ⟨resolutionDeg D, fun f ↦ resolutionDeg_cond D f⟩
 
 /-- The final vertex of a labelled simplex. -/
 def resolutionTerminalObject {D : Type u} [Category.{v} D]

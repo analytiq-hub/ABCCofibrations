@@ -210,12 +210,19 @@ $(\tilde E,q)$ in place of $(\Delta'D,p_t)$:
    is a cofibrant approximation. Cor. 4.3.4 then gives the homotopy colimit of
    Def. 9.6.1 (`exists_homotopyColimit`). In mathlib's terminology it is a
    *right* Kan extension; the paper's Def. 4.3.1 swaps the names.
-6. **Adjunction.** Thm. 5.8.3 with $v_1=\operatorname{colim}_{uq}$,
-   $v_2=u^*$, $t_1=\operatorname{colim}_q$ and $t_2=1$ gives
-   $\operatorname{L\,colim}_u\dashv\operatorname{ho}u^*$. The strict partial
-   adjunction uses
-   $\operatorname{colim}_{uq}\cong\operatorname{colim}_u\operatorname{colim}_q$,
-   which exists by P2 and P3, since $(uq\downarrow d_2)\cong\tilde E(u\downarrow d_2)$.
+6. **Adjunction (done,** `PartialAdjunction.lean`, `HomotopyColimitAdjunction.lean`**).**
+   Thm. 5.8.3 is formalized in the case $t_2=1$ (`partialAdjunction`). The
+   paper's left cleavage along $t_1$ is replaced by resolution fractions: with
+   chosen resolutions $p_X\colon t_1P(X)\to X$, the resolution functor of
+   $v_1$ lifts to $\mathbf V_1\colon\operatorname{ho}M_1\to\operatorname{ho}M_2$.
+   The unit at $X$ is $\zeta(1)\circ p_X^{-1}$, and the counit at $B$ is
+   $\zeta^{-1}(p_{v_2B})$. Applied to $t_1=\operatorname{colim}_q$,
+   $v_1=\operatorname{colim}^u\operatorname{colim}_q$, $v_2=u^*$ and $\zeta$
+   the universal property of $\operatorname{colim}^u$, it gives a functor
+   $\mathbb L\operatorname{colim}^u$ extending
+   $\operatorname{colim}^u\operatorname{colim}_q$ with
+   $\mathbb L\operatorname{colim}^u\dashv\operatorname{ho}u^*$
+   (`exists_homotopyColimit_adjunction`), on the constructed localizations.
 
 ## 6. The open step: the constant telescope lemma
 
@@ -449,7 +456,7 @@ proceeds separately.
 | 9.5.7′ (with the CF5 Reedy structure on $\tilde E$-diagrams) | `ReedyPrecofibrationCF5.lean`, `TelescopedApproximation.lean` | done |
 | 9.6.2′(1)(a) | `RelativeColimitDiagrams.lean`, `TelescopedColimitDiagrams.lean` | done |
 | 9.6.2′(1)(b),(c), 9.6.3′ existence (Def. 9.6.1) | `TelescopedColimitApproximation.lean`, `HomotopyColimitExistence.lean` | done |
-| 9.6.3′ adjunction (needs Thm. 5.8.3, abstract partial adjunction) | | planned |
+| Thm. 5.8.3 ($t_2=1$), 9.6.3′ adjunction | `PartialAdjunction.lean`, `HomotopyColimitAdjunction.lean` | done |
 
 ## References
 

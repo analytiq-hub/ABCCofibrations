@@ -214,3 +214,5 @@ import ABCCofibrations.RelativeColimitDiagrams
 import ABCCofibrations.TelescopedColimitDiagrams
 import ABCCofibrations.TelescopedColimitApproximation
 import ABCCofibrations.HomotopyColimitExistence
+import ABCCofibrations.PartialAdjunction
+import ABCCofibrations.HomotopyColimitAdjunction

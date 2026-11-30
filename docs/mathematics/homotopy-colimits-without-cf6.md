@@ -137,7 +137,7 @@ zigzag arrows $(\sigma,a_n)\to(\sigma,b_n)\leftarrow(\sigma,a_{n+1})$.
 | | Property | Status |
 |---|---|---|
 | P1 | $\tilde E$ is direct, and its latching categories are finite (faces of $\sigma$ times at most three objects of $Z$). So Reedy factorizations need only pushouts. | routine |
-| P2 | **Tameness.** For Reedy cofibrant $W$, $\operatorname{colim}_{\tilde E}W$ exists and is the telescope of the truncated colimits $\operatorname{colim}_{\Delta'D^{\le n}}W$. It preserves cofibrations, weak equivalences between Reedy cofibrant diagrams, and pushouts. | needs a Fubini–Reedy lemma: fibrewise colimits of a Reedy cofibrant diagram on a Grothendieck construction over $Z$ form a Reedy cofibrant $Z$-diagram |
+| P2 | **Tameness.** For Reedy cofibrant $W$, $\operatorname{colim}_{\tilde E}W$ exists and is the telescope of the truncated colimits $\operatorname{colim}_{\Delta'D^{\le n}}W$. It preserves cofibrations, weak equivalences between Reedy cofibrant diagrams, and pushouts. | the Fubini–Reedy step is the left Kan extension along $\pi\colon\tilde E\to Z$: its comma categories $\pi^{-1}(Z_{\le z})$ have bounded degree, so 9.4.3(1)(a) holds with CF5 alone and $\operatorname{Lan}_\pi W$ is a Reedy cofibrant zigzag with the same colimit. Existence is done; the map statements need bounded 9.4.3(1)(b) |
 | P3 | $(q\downarrow d)\cong\tilde E(D\downarrow d)$, and $(q\downarrow d)\to\tilde E$ is a discrete fibration, so restriction preserves Reedy cofibrancy. | routine, as for $\Delta'D$ |
 | P4 | **Key step.** For restricted Reedy cofibrant $X$, the map $X_{((d),a_0)}\to\operatorname{colim}_{(q\downarrow d)}X$ is a weak equivalence. | open, see §6 |
 
@@ -312,7 +312,11 @@ proceeds separately.
 | Tail inclusion | | planned (if needed) |
 | CF5 for the saturated structure (rest of Thm. 7.2.8(1)) | `SaturatedStructure.lean` | done |
 | Conservation (Thm. 9.7.1) without CF6 | | planned |
-| $\tilde E$, P1–P3 (Fubini–Reedy) | | planned |
+| Bounded 9.4.2(1)(a), 9.4.3(1)(a) (comma categories of bounded degree) | `ReedyBoundedKan.lean` | done |
+| Telescope $T(E)$ of a direct $E$: direct; $\pi\colon T(E)\to Z$ has bounded commas | `TelescopedResolution.lean` | done |
+| P2 (existence): colimits of Reedy cofibrant $T(E)$-diagrams exist, are cofibrant, and are the telescope of $\operatorname{Lan}_\pi$ | `TelescopedResolution.lean` | done |
+| P2 (maps): preservation of Reedy cofibrations and weak equivalences | | in progress: needs bounded 9.4.3(1)(b), via `cofibration_step` |
+| $\tilde E=T(\Delta'D)$, P1, P3 | | planned |
 | P4 (Lemma K′ up to shift, assuming T3c) | | planned |
 | 9.5.4′–9.6.3′ | | planned |
 

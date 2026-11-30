@@ -188,3 +188,5 @@ import ABCCofibrations.ReedyBoundedPointwise
 import ABCCofibrations.ZigzagDiagrams
 import ABCCofibrations.ZigzagChoice
 import ABCCofibrations.ZigzagShift
+import ABCCofibrations.ReedyBoundedKan
+import ABCCofibrations.TelescopedResolution

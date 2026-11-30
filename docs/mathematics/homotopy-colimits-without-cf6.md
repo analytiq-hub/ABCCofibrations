@@ -313,7 +313,7 @@ over $C$, where $A$ *is* an endofunctor.
    $Y_n\rightarrowtail Y_{n+1}$). At $a_n$ this is homotopy invariance over
    $C^{\le n}$; at $b_n$ the right leg is a weak equivalence by step 1,
    deforming the sieve below $b_n$ onto the column over $a_{n+1}$.
-5. **Lemma K′ up to shift, on strict sequences.** On $C$, factor $\bar X\alpha$
+5. **Lemma K′ up to shift, on strict sequences (done,** `ZigzagTelescopicWE.lean`, `ContractionSequences.lean`**).** On $C$, factor $\bar X\alpha$
    (no colimit is needed). The truncated colimits give maps of strict
    sequences $a\colon Y\to W'$, $\rho\colon W'\to Y[1]$, $b$ and $\kappa$, with
    $\rho a=\Phi^Y$ and $\rho b=\iota_e\kappa$. Telescope maps of strict sequences
@@ -324,7 +324,7 @@ over $C$, where $A$ *is* an endofunctor.
    $(q\downarrow d)\cong T((p_t\downarrow d))$, which preserves degrees, so
    Reedy cofibrancy transfers.
 
-Steps 5–6 are planned, not yet formalized. Each uses only finite-height
+Step 6, and the assembly of P4 from steps 3–5, are planned, not yet formalized. Each uses only finite-height
 colimits, the tameness results, T0, T1, the shift lemma, T3c and the
 deformation lemma.
 
@@ -378,7 +378,9 @@ proceeds separately.
 | Right legs of telescopes of restricted diagrams are weak equivalences | `TelescopedRightLegs.lean` | done |
 | Telescopes over a terminal object; the base diagram $\operatorname{Lan}_{\mathrm{pr}}X$ and its unit (step 3) | `TelescopedTerminal.lean`, `TelescopedBase.lean` | done |
 | The telescope presents the strict sequence $Y_n=\operatorname{colim}_{E^{\le n}}\bar X$ (step 4) | `TelescopedSequence.lean` | done |
-| P4 (steps 5–6 of §6, "Status of P4") | | in progress |
+| Telescopic weak equivalences: closure under composition, 2-out-of-3, 2-out-of-6, shift | `ZigzagTelescopicWE.lean` | done |
+| Lemma K and K′ up to shift on sequences of truncated colimits (step 5) | `ContractionSequences.lean` | done |
+| P4 (assembly and step 6 of §6, "Status of P4") | | in progress |
 | P4 (Lemma K′ up to shift, assuming T3c) | | planned |
 | 9.5.4′–9.6.3′ | | planned |
 

@@ -263,9 +263,9 @@ satisfy 2-out-of-6, since they are the maps inverted in $\operatorname{ho}M$,
 and $\operatorname{ho}(M,\bar W)=\operatorname{ho}(M,W)$. So the whole
 construction runs in the saturated structure. This requires three things:
 
-1. The CF5 half of 7.2.8(1) in Lean. `saturated_precofibrationCategory` gives
-   only CF1–CF4. CF5(1) is immediate; CF5(2) follows from Lemma 7.2.1
-   (`HomotopyIsomorphisms.lean`) applied summandwise.
+1. The CF5 half of 7.2.8(1): `saturated_coproductCofibrationAxiom` and
+   `saturated_trivialCoproductAxiom` (done). CF5(1) is immediate; CF5(2)
+   follows from Lemma 7.2.1 (`isIso_map_iff`) applied summandwise.
 2. Assume T3c for $\bar W$, i.e. `ConstantTelescopeAxiom (Saturated M)`. CF6
    still implies it, since under CF6 $W=\bar W$ (Thm. 7.2.3). Whether T3c for $W$
    implies T3c for $\bar W$ is not known here.
@@ -310,7 +310,7 @@ proceeds separately.
 | T2 (shift lemma) | `ZigzagShift.lean` | done |
 | Reedy CF3 for bounded degree without CF6 | `ReedyBoundedPointwise.lean`, `ReedySmallStructure.lean` | done |
 | Tail inclusion | | planned (if needed) |
-| CF5 for the saturated structure (rest of Thm. 7.2.8(1)) | | planned |
+| CF5 for the saturated structure (rest of Thm. 7.2.8(1)) | `SaturatedStructure.lean` | done |
 | Conservation (Thm. 9.7.1) without CF6 | | planned |
 | $\tilde E$, P1–P3 (Fubini–Reedy) | | planned |
 | P4 (Lemma K′ up to shift, assuming T3c) | | planned |

@@ -7,6 +7,7 @@ module
 
 public import ABCCofibrations.HomotopyIsomorphisms
 public import ABCCofibrations.EquivalenceTransfer
+public import ABCCofibrations.SmallSums
 
 /-!
 # The saturated precofibration structure (Theorem 7.2.8)
@@ -15,7 +16,9 @@ For a precofibration category `(M, W, Cof)`, the saturation `W̄` of `W` consist
 the maps which become isomorphisms in the homotopy category. Theorem 7.2.8(1)
 (Cisinski): `(M, W̄, Cof)` is again a precofibration category. The only axiom
 which needs proof is CF3(2); it follows from Lemma 7.2.1 by pushing out the two
-auxiliary cofibrations along the given pushout square.
+auxiliary cofibrations along the given pushout square. If `(M, W, Cof)` also
+satisfies CF5, so does `(M, W̄, Cof)`: CF5(1) only involves cofibrations, and
+CF5(2) follows from Lemma 7.2.1 by summing the auxiliary cofibrations.
 
 The saturated structure lives on a type synonym `Saturated C`, so that it does not
 clash with the given weak equivalences of `C`.
@@ -121,6 +124,80 @@ theorem saturated_precofibrationCategory : ABCPrecofibrationCategory (Saturated 
       have : IsCofibrant (C := C) A := hA
       obtain ⟨Z, i, p, hi, hp, hfac⟩ := factorization (C := C) f
       exact ⟨Z, i, p, hi, (hsat p).2 (Localization.inverts L _ p hp.mem), hfac⟩ }
+
+universe w in
+omit [CategoryWithWeakEquivalences C] [ABCPrecofibrationCategory C] in
+/-- **Theorem 7.2.8(1)**, CF5(1): the saturated structure has the same cofibrations
+and coproducts. -/
+theorem saturated_coproductCofibrationAxiom (h1 : CoproductCofibrationAxiom.{w} C) :
+    CoproductCofibrationAxiom.{w} (Saturated C) :=
+  h1
+
+universe w in
+/-- **Theorem 7.2.8(1)**, CF5(2) (Cisinski): if `(M, W, Cof)` satisfies CF5, then a
+small sum of `W̄`-trivial cofibrations with cofibrant sources is in `W̄`. -/
+theorem saturated_trivialCoproductAxiom (h1 : CoproductCofibrationAxiom.{w} C)
+    (h2 : TrivialCoproductAxiom.{w} C) : TrivialCoproductAxiom.{w} (Saturated C) := by
+  intro ι A B f hcA hcB hA hf hw
+  let L := (weakEquivalences C).Q
+  -- Restate everything in `C`.
+  let A' : ι → C := A
+  let B' : ι → C := B
+  let f' : ∀ i, A' i ⟶ B' i := f
+  have : HasCoproduct A' := hcA
+  have : HasCoproduct B' := hcB
+  have hA' (i : ι) : IsCofibrant (A' i) := hA i
+  have hf' (i : ι) : Cofibration (f' i) := hf i
+  have hB' (i : ι) : IsCofibrant (B' i) := by
+    have := hA' i
+    have := hf' i
+    exact cofibrant_target (f' i)
+  have hiso (i : ι) : IsIso (L.map (f' i)) := (hw i).mem
+  have h (i : ι) := by
+    have := hA' i
+    have := hB' i
+    exact (isIso_map_iff L (f' i)).1 (hiso i)
+  choose B₁ B₂ g₁ g₂ hg₁ hg₂ hw₁ hw₂ using h
+  have hB₁ (i : ι) : IsCofibrant (B₁ i) := by
+    have := hB' i
+    have := hg₁ i
+    exact cofibrant_target (g₁ i)
+  have hB₂ (i : ι) : IsCofibrant (B₂ i) := by
+    have := hB₁ i
+    have := hg₂ i
+    exact cofibrant_target (g₂ i)
+  have := h1.hasCoproduct B₁ hB₁
+  have := h1.hasCoproduct B₂ hB₂
+  have hc₁ (i : ι) : Cofibration (f' i ≫ g₁ i) := by
+    have := hf' i
+    have := hg₁ i
+    infer_instance
+  have hc₂ (i : ι) : Cofibration (g₁ i ≫ g₂ i) := by
+    have := hg₁ i
+    have := hg₂ i
+    infer_instance
+  have hs₁ : WeakEquivalence (Limits.Sigma.map (fun i ↦ f' i ≫ g₁ i)) := h2 _ hA' hc₁ hw₁
+  have hs₂ : WeakEquivalence (Limits.Sigma.map (fun i ↦ g₁ i ≫ g₂ i)) := h2 _ hB' hc₂ hw₂
+  have e₁ : Limits.Sigma.map (fun i ↦ f' i ≫ g₁ i) =
+      Limits.Sigma.map f' ≫ Limits.Sigma.map g₁ := by
+    ext
+    simp
+  have e₂ : Limits.Sigma.map (fun i ↦ g₁ i ≫ g₂ i) =
+      Limits.Sigma.map g₁ ≫ Limits.Sigma.map g₂ := by
+    ext
+    simp
+  have i₁ : IsIso (L.map (Limits.Sigma.map f') ≫ L.map (Limits.Sigma.map g₁)) := by
+    rw [← L.map_comp, ← e₁]
+    exact Localization.inverts L (weakEquivalences C) _ hs₁.mem
+  have i₂ : IsIso (L.map (Limits.Sigma.map g₁) ≫ L.map (Limits.Sigma.map g₂)) := by
+    rw [← L.map_comp, ← e₂]
+    exact Localization.inverts L (weakEquivalences C) _ hs₂.mem
+  have : IsIso (L.map (Limits.Sigma.map g₁)) :=
+    isIso_of_isIso_comp_of_isIso_comp (L.map (Limits.Sigma.map f')) _
+      (L.map (Limits.Sigma.map g₂))
+  have : IsIso (L.map (Limits.Sigma.map f')) :=
+    IsIso.of_isIso_comp_right (L.map (Limits.Sigma.map f')) (L.map (Limits.Sigma.map g₁))
+  exact ⟨this⟩
 
 end ABCCofibrations.ABCPrecofibrationCategory
 

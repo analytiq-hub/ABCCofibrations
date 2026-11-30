@@ -278,28 +278,55 @@ construction runs in the saturated structure. This requires three things:
    be redone with $\tilde E$. Alternatively, state the results for
    $D\mapsto\operatorname{ho}(M^D,\bar W^D)$.
 
-**Status of P4 (2026-11-30).** Formalizing the up-to-shift argument shows a
-further obstruction. The contraction $A$ ("append $d$") does not extend to
-$(q\downarrow d)$, even up to shift: an object $(\sigma,b_n)$ with
-$\deg\sigma=n+1$ admits no arrow to any $(A\sigma,z)$, because $b_n$ is maximal
-in $Z$. Only the $a$-columns move: $A_n\colon(\sigma,a_n)\mapsto(A\sigma,b_n)$
-maps the column over $a_n$ into the sieve below $b_n$, with
-$\alpha\colon(\sigma,a_n)\to(A\sigma,b_n)$. A route through the existing tools:
+**Status of P4 (2026-11-30).** The contraction $A$ ("append $d$") does not
+extend to $(q\downarrow d)\cong T(C)$, $C=(p_t\downarrow d)$, even up to shift.
+An object $(\sigma,b_n)$ with $\deg\sigma=n+1$ admits no arrow to any
+$(A\sigma,z)$, because $b_n$ is maximal in $Z$. More generally, any
+transformation-based contraction of a telescope would need joins in $Z$, which
+the zigzag lacks. The shift lemma's explicit regrouping is the only available
+infinite sliding. The route below therefore reduces P4 to strict sequences
+over $C$, where $A$ *is* an endofunctor.
 
-1. **A deformation lemma (generalizing Lemma K).** Let $F'\subset F$ be a sieve,
-   with $G\colon F\to F$, $H\colon F\to F'$, $H|_{F'}=1$, and
-   $1\Rightarrow G\Leftarrow\iota H$ agreeing on $F'$. If $Y$ is Reedy cofibrant
-   and inverts both transformations, then $\operatorname{colim}_{F'}Y\to
-   \operatorname{colim}_FY$ is a weak equivalence. Applied to the column over
-   $a_{n+1}$ inside the sieve below $b_n$ (with $G(x,z)=(x,b_n)$ and
-   $H(x,z)=(x,a_{n+1})$), it shows that the right legs of
-   $\operatorname{Lan}_\pi X$ are weak equivalences for restricted $X$.
-2. **Level-wise Lemma K′.** At each level, $A_n$ gives
-   $\rho_n\colon\operatorname{colim}W_n\to(\operatorname{Lan}_\pi X)(b_n)$
-   with the two identities of Lemma K′.
-3. **Assembly.** Combine the levels into lifts of zigzag maps, then apply T0,
-   the shift lemma and T3c. The difficulty is that the factorizations $W_n$ are
-   chosen level by level, and must be made coherent across $n$.
+1. **Deformation lemma (done,** `DeformationColimits.lean`**).** Let $F'\subset F$
+   be open in a bounded direct $F$, with $G\colon F\to F$, $H\colon F\to F'$,
+   $H|_{F'}\cong1$, and $1\Rightarrow G\Leftarrow\iota H$. If a Reedy cofibrant
+   $Y$ inverts both transformations, then
+   $\operatorname{colim}_{F'}Y\to\operatorname{colim}_FY$ is a weak
+   equivalence. It uses CF5 and 2-out-of-6, but not CF6. Lemma K is the case
+   $F'=\{e\}$.
+2. **T3c implies T3 for all homotopically constant zigzags.** A homotopically
+   constant Reedy cofibrant zigzag $P$ presents the strict sequence of its
+   finite telescopes $C_0\rightarrowtail C_1\rightarrowtail\cdots$ (built by
+   pushouts, as in `ZigzagConstantTelescope.lean`, without CF6). The maps
+   $C_0\to C_n$ form a levelwise weak equivalence $c(C_0)\to C$, so T0 and
+   T3c give that $P(a_0)\to\operatorname{colim}P$ is a weak equivalence.
+3. **A base diagram.** For a restricted Reedy cofibrant $X$ on $T(C)$, the left
+   Kan extension $\bar X=\operatorname{Lan}_{\mathrm{pr}}X$ along
+   $\mathrm{pr}\colon T(C)\to C$ exists and is Reedy cofibrant. The comma
+   categories $(\mathrm{pr}\downarrow c)$ have degree at most $\deg c+1$, so
+   the bounded 9.4.3 applies. The unit $X\to\mathrm{pr}^*\bar X$ is a levelwise
+   weak equivalence: deform $(\mathrm{pr}\downarrow c)$ onto $\{c\}\times$(a
+   tail of $Z$) using the terminal object of $C/c$ (step 1), then apply step 2
+   to the tail.
+4. **Sequence presentation.** $\operatorname{Lan}_\pi X$ presents the strict
+   sequence $Y_n=\operatorname{colim}_{C^{\le n}}\bar X$ (with cofibrations
+   $Y_n\rightarrowtail Y_{n+1}$). At $a_n$ this is homotopy invariance over
+   $C^{\le n}$; at $b_n$ the right leg is a weak equivalence by step 1,
+   deforming the sieve below $b_n$ onto the column over $a_{n+1}$.
+5. **Lemma K′ up to shift, on strict sequences.** On $C$, factor $\bar X\alpha$
+   (no colimit is needed). The truncated colimits give maps of strict
+   sequences $a\colon Y\to W'$, $\rho\colon W'\to Y[1]$, $b$ and $\kappa$, with
+   $\rho a=\Phi^Y$ and $\rho b=\iota_e\kappa$. Telescope maps of strict sequences
+   are defined through lifts and are independent of them (T0). The shift
+   lemma, T1 and T3c, with 2-out-of-6 in the saturated structure, finish the
+   proof.
+6. **Transport** along the isomorphism of categories
+   $(q\downarrow d)\cong T((p_t\downarrow d))$, which preserves degrees, so
+   Reedy cofibrancy transfers.
+
+Steps 2–6 are planned, not yet formalized. Each uses only finite-height
+colimits, the tameness results, T0, T1, the shift lemma, T3c and the
+deformation lemma.
 
 **Recommended formal route.** State T3c as a named hypothesis
 (`ConstantTelescopeAxiom`), prove that CF6 implies it, and develop §§4–5
@@ -343,7 +370,8 @@ proceeds separately.
 | Tameness for any $\pi\colon Q\to Z$ with bounded commas (`TameOverZigzag`) | `TelescopedResolution.lean` | done |
 | P3: each $(q\downarrow d)$ is tame, hence 9.4.2(1)(a)–(c) for $q\colon T(E)\to E\to D$ | `TelescopedResolution.lean` | done |
 | $\tilde E=T(\Delta'D)$, $q$, and 9.4.2(1)(a)–(c) for it | `ResolutionTelescope.lean` | done |
-| P4 | | open (see §6, "Status of P4") |
+| Deformation lemma (generalized Lemma K, CF6-free) | `DeformationColimits.lean` | done |
+| P4 (steps 2–6 of §6, "Status of P4") | | planned |
 | P4 (Lemma K′ up to shift, assuming T3c) | | planned |
 | 9.5.4′–9.6.3′ | | planned |
 

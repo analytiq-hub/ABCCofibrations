@@ -223,6 +223,18 @@ $(\tilde E,q)$ in place of $(\Delta'D,p_t)$:
    $\operatorname{colim}^u\operatorname{colim}_q$ with
    $\mathbb L\operatorname{colim}^u\dashv\operatorname{ho}u^*$
    (`exists_homotopyColimit_adjunction`), on the constructed localizations.
+   This left adjoint is the homotopy colimit of Def. 9.6.1
+   (`HomotopyColimitIdentification.lean`): with $\varepsilon_X$ given by
+   $\operatorname{colim}^u$ of the resolution
+   $\operatorname{colim}_qP(X)\to X$, it is a left derived functor of
+   $\operatorname{colim}^u$ along $M^{D_1}_{\operatorname{colim}u}\to
+   \operatorname{ho}M^{D_1}$. $\varepsilon$ is invertible on
+   $\operatorname{colim}_q$-images, because $\operatorname{colim}^u$ inverts
+   weak equivalences between them, and mathlib's criterion for derivability
+   structures applies. **Theorem 9.6.3′** (`homotopyColimit_exists_and_adjoint`):
+   assuming CF1–CF5, T3c and 2-out-of-6, homotopy colimits exist along every
+   functor of small categories and $\mathbb L\operatorname{colim}^u\dashv
+   \operatorname{ho}u^*$.
 
 ## 6. The open step: the constant telescope lemma
 
@@ -457,6 +469,7 @@ proceeds separately.
 | 9.6.2′(1)(a) | `RelativeColimitDiagrams.lean`, `TelescopedColimitDiagrams.lean` | done |
 | 9.6.2′(1)(b),(c), 9.6.3′ existence (Def. 9.6.1) | `TelescopedColimitApproximation.lean`, `HomotopyColimitExistence.lean` | done |
 | Thm. 5.8.3 ($t_2=1$), 9.6.3′ adjunction | `PartialAdjunction.lean`, `HomotopyColimitAdjunction.lean` | done |
+| 9.6.3′ (Def. 9.6.1 Kan extension and adjunction, same functor) | `HomotopyColimitIdentification.lean` | done |
 
 ## References
 

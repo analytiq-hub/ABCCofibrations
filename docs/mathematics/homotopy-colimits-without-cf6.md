@@ -171,11 +171,21 @@ $(\tilde E,q)$ in place of $(\Delta'D,p_t)$:
    CF5 pointwise in `PointwiseCoproductAxioms.lean`;
    Reedy factorizations on $\tilde E$ come from `reedy_factorization_small`,
    which uses CF5 but not CF6). It satisfies CF1–CF5.
-3. **Prop. 9.5.7′.** $\operatorname{colim}_q$ is a cofibrant approximation:
-   - CFA1 holds by P2;
+3. **Prop. 9.5.7′ (done,** `TelescopedApproximation.lean`**).** On cofibrant
+   restricted Reedy $\tilde E$-diagrams, $\operatorname{colim}_q$ is a cofibrant
+   approximation of the pointwise structure on $M^D$:
+   - CFA1 holds by Thm. 9.4.2(1)(b) for $q$, and the left Kan extension of an
+     initial diagram is initial;
    - CFA2 holds by 9.5.4′(b);
-   - CFA3 holds by P2 (pushouts);
-   - CFA4 holds by the paper's factorization argument.
+   - CFA3 holds because colimits commute with pointwise pushouts;
+   - CFA4: factor the adjoint $A\to q^*B$ of $\operatorname{colim}_qA\to B$ as
+     a Reedy cofibration $A\to Z$ followed by a levelwise weak equivalence; the
+     adjoint $\operatorname{colim}_qZ\to B$ is a weak equivalence by 9.5.4′(a).
+
+   The Reedy structure on $\tilde E$-diagrams comes from CF5 alone
+   (`ReedyPrecofibrationCF5.lean`): Reedy cofibrations are pointwise because
+   latching categories have bounded degree. Restricted diagrams are closed in
+   it, by the gluing lemma and 2-out-of-3.
 4. **Universal property.** Lemma 9.6.2′, Thm. 6.2.2 and Cor. 4.3.4 give the
    total left derived functor of $\operatorname{colim}_u$ on
    $M^{D_1}_{\operatorname{colim}u}$. In mathlib's terminology this is a right
@@ -416,7 +426,8 @@ proceeds separately.
 | P4 (step 6: transport to $(q\downarrow d)$, the $\Delta'$ contraction) | `TelescopedComma.lean`, `ResolutionKeyStep.lean` | done |
 | 9.5.4′(a),(b), and P4 as a unit of $\operatorname{Lan}_q$ | `TelescopedResolutionEquivalences.lean` | done |
 | 9.5.5′ (CF1–CF5) | `TelescopedPointwiseStructure.lean`, `PointwiseCoproductAxioms.lean` | done |
-| 9.5.7′–9.6.3′ | | planned |
+| 9.5.7′ (with the CF5 Reedy structure on $\tilde E$-diagrams) | `ReedyPrecofibrationCF5.lean`, `TelescopedApproximation.lean` | done |
+| 9.6.2′, 9.6.3′ (universal property, adjunction) | | planned |
 
 ## References
 

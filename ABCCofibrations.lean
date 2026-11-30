@@ -208,3 +208,5 @@ import ABCCofibrations.ResolutionKeyStep
 import ABCCofibrations.TelescopedResolutionEquivalences
 import ABCCofibrations.PointwiseCoproductAxioms
 import ABCCofibrations.TelescopedPointwiseStructure
+import ABCCofibrations.ReedyPrecofibrationCF5
+import ABCCofibrations.TelescopedApproximation

@@ -8,12 +8,14 @@ module
 public import ABCCofibrations.TelescopedResolutionEquivalences
 public import ABCCofibrations.PointwiseArbitraryCofibrationCategory
 public import ABCCofibrations.ReedySmallFactorization
+public import ABCCofibrations.PointwiseCoproductAxioms
 
 /-! # Theorem 9.5.5′: the pointwise structure without CF6
 
 Let `M` satisfy CF1–CF4 and CF5, and assume T3c and two out of six. For any small
 `D`, the diagrams `D ⥤ M` with pointwise weak equivalences and pointwise
-cofibrations satisfy CF1–CF4 (`precofibrationCategory_telescoped`).
+cofibrations satisfy CF1–CF4 (`precofibrationCategory_telescoped`), and CF5
+(`cofibrationAxioms_telescoped`, with `PointwiseCoproductAxioms.lean`).
 
 CF1–CF3 are pointwise. CF4 follows `PointwiseArbitraryCofibrationCategory.lean`,
 with the telescoped resolution `Ẽ = T(Δ′D)` in place of Δ′D. For `f : A ⟶ B` with
@@ -235,6 +237,17 @@ theorem precofibrationCategory_telescoped :
     have : WeakEquivalence (NatTrans.app i e) := hw.mem e
     exact weakEquivalence_of_isPushout hT⟩
   factorization f _ := factorization_telescoped h5 h5t h26 hT f
+
+include h5 h5t h26 hT in
+/-- **Theorem 9.5.5′.** Let `M` satisfy CF1–CF4 and CF5, and assume T3c and two
+out of six. For any small `D`, the diagrams `D ⥤ M` with pointwise weak
+equivalences and pointwise cofibrations satisfy CF1–CF5. CF6 is not used. -/
+theorem cofibrationAxioms_telescoped :
+    ABCPrecofibrationCategory (PointwiseDiagram D M) ∧
+      CoproductCofibrationAxiom.{0} (PointwiseDiagram D M) ∧
+      TrivialCoproductAxiom.{0} (PointwiseDiagram D M) :=
+  ⟨precofibrationCategory_telescoped h5 h5t h26 hT, coproductCofibrationAxiom h5,
+    trivialCoproductAxiom h5 h5t⟩
 
 end PointwiseDiagram
 

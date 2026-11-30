@@ -300,7 +300,7 @@ over $C$, where $A$ *is* an endofunctor.
    pushouts, as in `ZigzagConstantTelescope.lean`, without CF6). The maps
    $C_0\to C_n$ form a levelwise weak equivalence $c(C_0)\to C$, so T0 and
    T3c give that $P(a_0)\to\operatorname{colim}P$ is a weak equivalence.
-3. **A base diagram.** For a restricted Reedy cofibrant $X$ on $T(C)$, the left
+3. **A base diagram (done,** `TelescopedTerminal.lean`, `TelescopedBase.lean`**).** For a restricted Reedy cofibrant $X$ on $T(C)$, the left
    Kan extension $\bar X=\operatorname{Lan}_{\mathrm{pr}}X$ along
    $\mathrm{pr}\colon T(C)\to C$ exists and is Reedy cofibrant. The comma
    categories $(\mathrm{pr}\downarrow c)$ have degree at most $\deg c+1$, so
@@ -324,7 +324,7 @@ over $C$, where $A$ *is* an endofunctor.
    $(q\downarrow d)\cong T((p_t\downarrow d))$, which preserves degrees, so
    Reedy cofibrancy transfers.
 
-Steps 3–6 are planned, not yet formalized. Each uses only finite-height
+Steps 4–6 are planned, not yet formalized. Each uses only finite-height
 colimits, the tameness results, T0, T1, the shift lemma, T3c and the
 deformation lemma.
 
@@ -376,7 +376,8 @@ proceeds separately.
 | Tail lemmas: shift comparison, and T3 for eventually constant zigzags | `ZigzagTails.lean` | done |
 | Deformation lemma for open embeddings; Kan maps as comma colimit maps | `DeformationColimits.lean` | done |
 | Right legs of telescopes of restricted diagrams are weak equivalences | `TelescopedRightLegs.lean` | done |
-| P4 (steps 3–6 of §6, "Status of P4") | | in progress |
+| Telescopes over a terminal object; the base diagram $\operatorname{Lan}_{\mathrm{pr}}X$ and its unit (step 3) | `TelescopedTerminal.lean`, `TelescopedBase.lean` | done |
+| P4 (steps 4–6 of §6, "Status of P4") | | in progress |
 | P4 (Lemma K′ up to shift, assuming T3c) | | planned |
 | 9.5.4′–9.6.3′ | | planned |
 

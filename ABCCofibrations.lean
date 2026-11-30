@@ -198,3 +198,4 @@ import ABCCofibrations.ReedyEmbedding
 import ABCCofibrations.ZigzagTails
 import ABCCofibrations.TelescopedRightLegs
 import ABCCofibrations.TelescopedTerminal
+import ABCCofibrations.TelescopedBase

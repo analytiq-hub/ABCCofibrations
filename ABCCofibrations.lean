@@ -200,3 +200,4 @@ import ABCCofibrations.TelescopedRightLegs
 import ABCCofibrations.TelescopedTerminal
 import ABCCofibrations.TelescopedBase
 import ABCCofibrations.TelescopedSequence
+import ABCCofibrations.ZigzagTelescopicWE

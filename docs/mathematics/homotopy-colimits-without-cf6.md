@@ -324,7 +324,18 @@ over $C$, where $A$ *is* an endofunctor.
    $(q\downarrow d)\cong T((p_t\downarrow d))$, which preserves degrees, so
    Reedy cofibrancy transfers.
 
-Step 6, and the assembly of P4 from steps 3–5, are planned, not yet formalized. Each uses only finite-height
+**Assembly on $T(C)$ (done,** `TelescopedKeyStep.lean`**).** The column
+$z\mapsto X(e,z)$ is an open embedding $Z\to T(C)$, so it is a Reedy
+cofibrant zigzag, and it is homotopically constant. The units
+$X(e,z)\to(\operatorname{Lan}_\pi X)(z)$ and $X(e,z)\to\bar X e$ form a lift
+(in the sense of T0) of the inclusion of the constant sequence at $\bar X e$
+into $Y$, which is a telescopic weak equivalence by step 5. So the column and
+$\operatorname{Lan}_\pi X$ have weakly equivalent telescopes, and T3 for the
+column gives that $X(e,a_0)\to\operatorname{colim}X$ is a weak equivalence.
+The hypotheses on $\bar X$ (it inverts $A\alpha$, $A\beta$, $\alpha_e$ and
+$\alpha_{Ae}$) are those of step 5.
+
+Step 6 is planned, not yet formalized. It uses only finite-height
 colimits, the tameness results, T0, T1, the shift lemma, T3c and the
 deformation lemma.
 
@@ -380,7 +391,8 @@ proceeds separately.
 | The telescope presents the strict sequence $Y_n=\operatorname{colim}_{E^{\le n}}\bar X$ (step 4) | `TelescopedSequence.lean` | done |
 | Telescopic weak equivalences: closure under composition, 2-out-of-3, 2-out-of-6, shift | `ZigzagTelescopicWE.lean` | done |
 | Lemma K and K′ up to shift on sequences of truncated colimits (step 5) | `ContractionSequences.lean` | done |
-| P4 (assembly and step 6 of §6, "Status of P4") | | in progress |
+| P4 on $T(C)$ (assembly of steps 3–5) | `TelescopedKeyStep.lean` | done |
+| P4 (step 6: transport to $(q\downarrow d)$) | | in progress |
 | P4 (Lemma K′ up to shift, assuming T3c) | | planned |
 | 9.5.4′–9.6.3′ | | planned |
 

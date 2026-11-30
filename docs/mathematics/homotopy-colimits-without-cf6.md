@@ -5,7 +5,7 @@ that satisfies CF1–CF5 but not necessarily CF6. CF6 is the axiom on countable
 sequences of cofibrations. The construction replaces the sequential colimits
 that CF6 provides with mapping telescopes, which CF5 and pushouts can build.
 
-Status (2026-11-30): this is a plan with one open step. §§1–5 are either
+Status (2026-11-30): this is a plan with one main open step. §§1–5 are either
 standard or reduce to finite-height Reedy theory that the library already
 proves without CF6. §6 isolates the single statement that is not yet proved,
 the **constant telescope lemma**. Lean work has begun with the zigzag category
@@ -241,6 +241,16 @@ needed.
   by one pushout along a sum of trivial cofibrations, which is trivial by
   CF5(2). Making the fillers strict is the part not yet worked out.
 
+**A second CF6 dependency: two out of six.** Step 5 of Lemma K uses
+`weakEquivalence_of_twoOutOfSix`. That lemma goes through saturation of the
+weak equivalences (Lemma 7.2.2, Thm. 7.2.3), and the library proves saturation
+with a sequence and CF6 (`weakEquivalence_of_cofibration_of_isIso`, which
+needs `SequentialCofibrationAxiom` and `TrivialSequentialAxiom`). So
+Lemma K up to shift also needs either 2-out-of-6 for the weak equivalences or
+a CF6-free proof of saturation. The saturation proof uses the colimit of a
+sequence of cofibrations in the same way as T3c, so a telescope version
+relative to T3c is plausible. This has not been checked.
+
 **Recommended formal route.** State T3c as a named hypothesis
 (`ConstantTelescopeAxiom`), prove that CF6 implies it, and develop §§4–5
 relative to it. The main theorem then reads "CF1–CF5 and T3c imply homotopy
@@ -266,8 +276,11 @@ proceeds separately.
 |---|---|---|
 | Zigzag $Z$, degree, $\pi\colon Z\to\omega$ | `Zigzag.lean` | done |
 | T1 for $Z$ (existence, cofibrancy, homotopy invariance, CF1–CF5) | `Zigzag.lean` | done |
+| T3c as a hypothesis (`ConstantTelescopeAxiom`), and CF6 ⇒ T3c | `ZigzagConstantTelescope.lean` | done |
+| CF6 ⇒ T3 for homotopically constant zigzags | `ZigzagConstantTelescope.lean` | done |
+| `P (a n) ⟶ P (b n)` is a cofibration for Reedy cofibrant `P` | `ZigzagConstantTelescope.lean` | done |
 | T2, tail inclusion, shift lemma | | planned |
-| T3c as a hypothesis, and CF6 ⇒ T3c | | planned |
+| 2-out-of-6 or saturation without CF6 | | open |
 | $\tilde E$, P1–P3 (Fubini–Reedy) | | planned |
 | P4 (Lemma K′ up to shift, assuming T3c) | | planned |
 | 9.5.4′–9.6.3′ | | planned |

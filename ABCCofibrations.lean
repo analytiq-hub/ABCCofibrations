@@ -183,3 +183,4 @@ import ABCCofibrations.RestrictedDiagrams
 import ABCCofibrations.ReedyConstantInitial
 import ABCCofibrations.TerminalVertexCofinalityObstruction
 import ABCCofibrations.Zigzag
+import ABCCofibrations.ZigzagConstantTelescope

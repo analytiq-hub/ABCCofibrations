@@ -205,3 +205,4 @@ import ABCCofibrations.ContractionSequences
 import ABCCofibrations.TelescopedKeyStep
 import ABCCofibrations.TelescopedComma
 import ABCCofibrations.ResolutionKeyStep
+import ABCCofibrations.TelescopedResolutionEquivalences

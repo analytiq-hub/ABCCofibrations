@@ -186,11 +186,21 @@ $(\tilde E,q)$ in place of $(\Delta'D,p_t)$:
    (`ReedyPrecofibrationCF5.lean`): Reedy cofibrations are pointwise because
    latching categories have bounded degree. Restricted diagrams are closed in
    it, by the gluing lemma and 2-out-of-3.
-4. **Universal property.** Lemma 9.6.2′, Thm. 6.2.2 and Cor. 4.3.4 give the
+4. **Lemma 9.6.2′(1)(a) (done,** `RelativeColimitDiagrams.lean`,
+   `TelescopedColimitDiagrams.lean`**).** The diagrams $X$ with
+   $\operatorname{colim}^uX$ existing, with pointwise weak equivalences and the
+   cofibrations $f$ such that $f$ and $\operatorname{colim}^uf$ are pointwise
+   cofibrations, satisfy CF1–CF4. Pushouts: the pushout of
+   $\operatorname{colim}^u$ of a cofibration is $\operatorname{colim}^u$ of the
+   pushout, by the universal property of left Kan extensions (no pointwise
+   computation is needed). CF4 goes through $\tilde E_1$, using
+   $\operatorname{colim}^u\operatorname{colim}_q\cong\operatorname{colim}_{uq}$
+   (Prop. 4.3.3(2)) and Thm. 9.4.2′ for $uq$.
+5. **Universal property.** Lemma 9.6.2′, Thm. 6.2.2 and Cor. 4.3.4 give the
    total left derived functor of $\operatorname{colim}_u$ on
    $M^{D_1}_{\operatorname{colim}u}$. In mathlib's terminology this is a right
    Kan extension; the paper's Def. 4.3.1 swaps the names.
-5. **Adjunction.** Thm. 5.8.3 with $v_1=\operatorname{colim}_{uq}$,
+6. **Adjunction.** Thm. 5.8.3 with $v_1=\operatorname{colim}_{uq}$,
    $v_2=u^*$, $t_1=\operatorname{colim}_q$ and $t_2=1$ gives
    $\operatorname{L\,colim}_u\dashv\operatorname{ho}u^*$. The strict partial
    adjunction uses
@@ -427,7 +437,8 @@ proceeds separately.
 | 9.5.4′(a),(b), and P4 as a unit of $\operatorname{Lan}_q$ | `TelescopedResolutionEquivalences.lean` | done |
 | 9.5.5′ (CF1–CF5) | `TelescopedPointwiseStructure.lean`, `PointwiseCoproductAxioms.lean` | done |
 | 9.5.7′ (with the CF5 Reedy structure on $\tilde E$-diagrams) | `ReedyPrecofibrationCF5.lean`, `TelescopedApproximation.lean` | done |
-| 9.6.2′, 9.6.3′ (universal property, adjunction) | | planned |
+| 9.6.2′(1)(a) | `RelativeColimitDiagrams.lean`, `TelescopedColimitDiagrams.lean` | done |
+| 9.6.2′(1)(b),(c), 9.6.3′ (universal property, adjunction) | | planned |
 
 ## References
 

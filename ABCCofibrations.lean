@@ -210,3 +210,5 @@ import ABCCofibrations.PointwiseCoproductAxioms
 import ABCCofibrations.TelescopedPointwiseStructure
 import ABCCofibrations.ReedyPrecofibrationCF5
 import ABCCofibrations.TelescopedApproximation
+import ABCCofibrations.RelativeColimitDiagrams
+import ABCCofibrations.TelescopedColimitDiagrams

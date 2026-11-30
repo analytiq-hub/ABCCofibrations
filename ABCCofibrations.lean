@@ -193,3 +193,4 @@ import ABCCofibrations.TelescopedResolution
 import ABCCofibrations.ReedyBoundedRelative
 import ABCCofibrations.ResolutionTelescope
 import ABCCofibrations.DeformationColimits
+import ABCCofibrations.ZigzagHomotopicallyConstant

@@ -294,7 +294,7 @@ over $C$, where $A$ *is* an endofunctor.
    $\operatorname{colim}_{F'}Y\to\operatorname{colim}_FY$ is a weak
    equivalence. It uses CF5 and 2-out-of-6, but not CF6. Lemma K is the case
    $F'=\{e\}$.
-2. **T3c implies T3 for all homotopically constant zigzags.** A homotopically
+2. **T3c implies T3 for all homotopically constant zigzags (done,** `ZigzagHomotopicallyConstant.lean`**).** A homotopically
    constant Reedy cofibrant zigzag $P$ presents the strict sequence of its
    finite telescopes $C_0\rightarrowtail C_1\rightarrowtail\cdots$ (built by
    pushouts, as in `ZigzagConstantTelescope.lean`, without CF6). The maps
@@ -324,7 +324,7 @@ over $C$, where $A$ *is* an endofunctor.
    $(q\downarrow d)\cong T((p_t\downarrow d))$, which preserves degrees, so
    Reedy cofibrancy transfers.
 
-Steps 2–6 are planned, not yet formalized. Each uses only finite-height
+Steps 3–6 are planned, not yet formalized. Each uses only finite-height
 colimits, the tameness results, T0, T1, the shift lemma, T3c and the
 deformation lemma.
 
@@ -371,7 +371,8 @@ proceeds separately.
 | P3: each $(q\downarrow d)$ is tame, hence 9.4.2(1)(a)–(c) for $q\colon T(E)\to E\to D$ | `TelescopedResolution.lean` | done |
 | $\tilde E=T(\Delta'D)$, $q$, and 9.4.2(1)(a)–(c) for it | `ResolutionTelescope.lean` | done |
 | Deformation lemma (generalized Lemma K, CF6-free) | `DeformationColimits.lean` | done |
-| P4 (steps 2–6 of §6, "Status of P4") | | planned |
+| T3c ⇒ T3 (homotopically constant zigzags) | `ZigzagHomotopicallyConstant.lean` | done |
+| P4 (steps 3–6 of §6, "Status of P4") | | planned |
 | P4 (Lemma K′ up to shift, assuming T3c) | | planned |
 | 9.5.4′–9.6.3′ | | planned |
 

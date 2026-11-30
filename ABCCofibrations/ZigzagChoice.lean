@@ -128,6 +128,35 @@ theorem weakEquivalence_colimMap_iff_of_sameSource {P Q₁ Q₂ G : Zigzag ⥤ M
     weakEquivalence_postcomp_iff]
   exact key
 
+omit h5t in
+/-- Two Reedy cofibrant presentations of the same zigzag diagram admit a common
+refinement: a third presentation receiving levelwise weak equivalences from both,
+compatibly with the maps to the diagram. Only CF5(1) is used. -/
+theorem exists_common_presentation {P₁ P₂ G : Zigzag ⥤ M}
+    [∀ d, HasColimit (latchingDiagram P₁ d)] [∀ d, HasColimit (latchingDiagram P₂ d)]
+    (h₁ : IsReedyCofibrant P₁) (h₂ : IsReedyCofibrant P₂) (r₁ : P₁ ⟶ G) (r₂ : P₂ ⟶ G)
+    (hr₁ : ∀ d, WeakEquivalence (r₁.app d)) (hr₂ : ∀ d, WeakEquivalence (r₂.app d)) :
+    ∃ (S : Zigzag ⥤ M) (_ : ∀ d, HasColimit (latchingDiagram S d)) (t : S ⟶ G)
+      (a₁ : P₁ ⟶ S) (a₂ : P₂ ⟶ S), IsReedyCofibrant S ∧ (∀ d, WeakEquivalence (t.app d)) ∧
+        (∀ d, WeakEquivalence (a₁.app d)) ∧ (∀ d, WeakEquivalence (a₂.app d)) ∧
+        a₁ ≫ t = r₁ ∧ a₂ ≫ t = r₂ := by
+  have hcof : ReedyCofibrationsArePointwise Zigzag M := reedyCofibrationsArePointwise h5
+  let ι₁ : (⊥_ (ReedyDiagram Zigzag M) : Zigzag ⥤ M) ⟶ P₁ :=
+    initial.to (P₁ : ReedyDiagram Zigzag M)
+  let ι₂ : (⊥_ (ReedyDiagram Zigzag M) : Zigzag ⥤ M) ⟶ P₂ :=
+    initial.to (P₂ : ReedyDiagram Zigzag M)
+  obtain ⟨_, _, hι₁⟩ := (ReedyDiagram.cofibration_iff _).1
+    (ReedyDiagram.isCofibrant_of_isReedyCofibrant (X := (P₁ : ReedyDiagram Zigzag M)) h₁)
+  have : HasPushout ι₁ ι₂ := hasPushout_of_pointwise ι₁ ι₂ (hasPushout_app_of hcof ι₂ hι₁ h₂)
+  obtain ⟨_, hinr⟩ := IsReedyCofibration.isPushout_of (B := P₁) (C := P₂) hcof
+    (IsPushout.of_hasPushout ι₁ ι₂) hι₁ h₂
+  have hcond : ι₁ ≫ r₁ = ι₂ ≫ r₂ := by ext
+  obtain ⟨S, _, j, t, hj, ht, hjt⟩ := reedy_factorization h5 hinr.2.1 (pushout.desc r₁ r₂ hcond)
+  have e₁ : (pushout.inl ι₁ ι₂ ≫ j) ≫ t = r₁ := by rw [Category.assoc, hjt, pushout.inl_desc]
+  have e₂ : (pushout.inr ι₁ ι₂ ≫ j) ≫ t = r₂ := by rw [Category.assoc, hjt, pushout.inr_desc]
+  exact ⟨S, inferInstance, t, _, _, hj.2.1, ht, weakEquivalence_app_of_fac e₁ ht hr₁,
+    weakEquivalence_app_of_fac e₂ ht hr₂, e₁, e₂⟩
+
 omit h5 h5t in
 variable (M) in
 /-- A lift of `f : G ⟶ G'` to a map of Reedy cofibrant zigzag diagrams, over
@@ -158,23 +187,9 @@ diagrams, the induced maps of telescopes are weak equivalences together. -/
 theorem Lift.weakEquivalence_colimMap_iff {G G' : Zigzag ⥤ M} {f : G ⟶ G'}
     (L₁ L₂ : Lift M f) [HasColimit L₁.P] [HasColimit L₁.Q] [HasColimit L₂.P] [HasColimit L₂.Q] :
     WeakEquivalence (colimMap L₁.φ) ↔ WeakEquivalence (colimMap L₂.φ) := by
-  have hcof : ReedyCofibrationsArePointwise Zigzag M := reedyCofibrationsArePointwise h5
   -- A common source presentation `S`, receiving weak equivalences from `L₁.P` and `L₂.P`.
-  let ι₁ : (⊥_ (ReedyDiagram Zigzag M) : Zigzag ⥤ M) ⟶ L₁.P :=
-    initial.to (L₁.P : ReedyDiagram Zigzag M)
-  let ι₂ : (⊥_ (ReedyDiagram Zigzag M) : Zigzag ⥤ M) ⟶ L₂.P :=
-    initial.to (L₂.P : ReedyDiagram Zigzag M)
-  obtain ⟨_, _, hι₁⟩ := (ReedyDiagram.cofibration_iff _).1
-    (ReedyDiagram.isCofibrant_of_isReedyCofibrant (X := (L₁.P : ReedyDiagram Zigzag M)) L₁.reedyP)
-  have : HasPushout ι₁ ι₂ :=
-    hasPushout_of_pointwise ι₁ ι₂ (hasPushout_app_of hcof ι₂ hι₁ L₂.reedyP)
-  obtain ⟨_, hinr⟩ := IsReedyCofibration.isPushout_of (B := L₁.P) (C := L₂.P) hcof
-    (IsPushout.of_hasPushout ι₁ ι₂) hι₁ L₂.reedyP
-  have hcond : ι₁ ≫ L₁.r = ι₂ ≫ L₂.r := by
-    ext
-  obtain ⟨S, _, j, t, hj, ht, hjt⟩ := reedy_factorization h5 hinr.2.1
-    (pushout.desc L₁.r L₂.r hcond)
-  have hS := hj.2.1
+  obtain ⟨S, _, t, a₁, a₂, hS, ht, -, -, e₁, e₂⟩ :=
+    exists_common_presentation h5 L₁.reedyP L₂.reedyP L₁.r L₂.r L₁.weq_r L₂.weq_r
   obtain ⟨_, -⟩ := exists_colimit h5 S hS
   -- A presentation `U` of `G'` with a lift `k : S ⟶ U` of `f`.
   obtain ⟨U, _, k, v, hk, hv, hkv⟩ := reedy_factorization h5 hS (t ≫ f)
@@ -186,8 +201,7 @@ theorem Lift.weakEquivalence_colimMap_iff {G G' : Zigzag ⥤ M} {f : G ⟶ G'}
     rw [weakEquivalence_colimMap_iff_of_sameSource h5 h5t L.reedyP L.reedyQ hk.2.1 L.φ (a ≫ k)
       L.s v L.weq_s hv (by rw [L.comm, Category.assoc, hkv, ← Category.assoc, hat]),
       colimMap_comp', weakEquivalence_precomp_iff]
-  rw [key L₁ (pushout.inl ι₁ ι₂ ≫ j) (by rw [Category.assoc, hjt, pushout.inl_desc]),
-    key L₂ (pushout.inr ι₁ ι₂ ≫ j) (by rw [Category.assoc, hjt, pushout.inr_desc])]
+  rw [key L₁ a₁ e₁, key L₂ a₂ e₂]
 
 end Zigzag
 

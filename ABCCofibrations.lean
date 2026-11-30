@@ -206,3 +206,4 @@ import ABCCofibrations.TelescopedKeyStep
 import ABCCofibrations.TelescopedComma
 import ABCCofibrations.ResolutionKeyStep
 import ABCCofibrations.TelescopedResolutionEquivalences
+import ABCCofibrations.TelescopedPointwiseStructure

@@ -167,7 +167,9 @@ $(\tilde E,q)$ in place of $(\Delta'D,p_t)$:
    column $z\mapsto((d),z)$, by 2-out-of-3 along the zigzag, then along the
    last vertex $((x_n),z)\to(x,z)$, which lies over an identity.
 2. **Thm. 9.5.5′** gives the pointwise structure on $M^D$, with CF4 obtained
-   from $\operatorname{colim}_q$. It satisfies CF1–CF5.
+   from $\operatorname{colim}_q$ (CF1–CF4 done, `TelescopedPointwiseStructure.lean`;
+   Reedy factorizations on $\tilde E$ come from `reedy_factorization_small`,
+   which uses CF5 but not CF6). It satisfies CF1–CF5.
 3. **Prop. 9.5.7′.** $\operatorname{colim}_q$ is a cofibrant approximation:
    - CFA1 holds by P2;
    - CFA2 holds by 9.5.4′(b);
@@ -412,7 +414,8 @@ proceeds separately.
 | P4 on $T(C)$ (assembly of steps 3–5) | `TelescopedKeyStep.lean` | done |
 | P4 (step 6: transport to $(q\downarrow d)$, the $\Delta'$ contraction) | `TelescopedComma.lean`, `ResolutionKeyStep.lean` | done |
 | 9.5.4′(a),(b), and P4 as a unit of $\operatorname{Lan}_q$ | `TelescopedResolutionEquivalences.lean` | done |
-| 9.5.5′–9.6.3′ | | planned |
+| 9.5.5′ (CF1–CF4) | `TelescopedPointwiseStructure.lean` | done |
+| 9.5.5′ (CF5), 9.5.7′–9.6.3′ | | planned |
 
 ## References
 

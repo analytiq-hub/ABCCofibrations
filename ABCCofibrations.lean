@@ -190,3 +190,4 @@ import ABCCofibrations.ZigzagChoice
 import ABCCofibrations.ZigzagShift
 import ABCCofibrations.ReedyBoundedKan
 import ABCCofibrations.TelescopedResolution
+import ABCCofibrations.ReedyBoundedRelative

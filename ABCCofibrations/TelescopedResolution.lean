@@ -166,6 +166,69 @@ theorem exists_colimit (h5 : CoproductCofibrationAxiom.{0} M) (X : Telescoped de
   have := cofibration_of_isIso e.inv
   exact cofibrant_target e.inv
 
+omit hdeg [CategoryWithCofibrations M] [CategoryWithWeakEquivalences M] [HasInitial M]
+  [ABCPrecofibrationCategory M] in
+/-- The telescope comparison `colim (Lan_π X) ≅ colim X` is natural. -/
+theorem colimMap_eq_lan {X Y : Telescoped deg ⥤ M} (f : X ⟶ Y)
+    [(proj deg).HasPointwiseLeftKanExtension X] [(proj deg).HasPointwiseLeftKanExtension Y]
+    [HasColimit X] [HasColimit Y] [HasColimit ((proj deg).leftKanExtension X)]
+    [HasColimit ((proj deg).leftKanExtension Y)] :
+    colimMap f = (((proj deg).leftKanExtension X).colimitIsoOfIsLeftKanExtension
+        ((proj deg).leftKanExtensionUnit X)).inv ≫ colimMap (pointwiseLeftKanMap (proj deg) f) ≫
+      (((proj deg).leftKanExtension Y).colimitIsoOfIsLeftKanExtension
+        ((proj deg).leftKanExtensionUnit Y)).hom := by
+  rw [← Category.assoc, ← Iso.comp_inv_eq]
+  apply colimit.hom_ext
+  intro t
+  simp only [ι_colimMap_assoc, Functor.ι_colimitIsoOfIsLeftKanExtension_inv,
+    Functor.ι_colimitIsoOfIsLeftKanExtension_inv_assoc, ι_colimMap]
+  exact ((reassoc_of% (pointwiseLeftKanMap_unit (proj deg) f t)) _).symm
+
+/-- **Tameness (P2, cofibrations).** The colimit over `T(E)` of a Reedy cofibration
+is a cofibration. Only CF5(1) is used beyond CF1–CF4. -/
+theorem cofibration_colimMap (h5 : CoproductCofibrationAxiom.{0} M) {X Y : Telescoped deg ⥤ M}
+    [∀ t, HasColimit (latchingDiagram X t)] [∀ t, HasColimit (latchingDiagram Y t)]
+    {f : X ⟶ Y} (hf : IsReedyCofibration f) :
+    ∃ (_ : HasColimit X) (_ : HasColimit Y), Cofibration (colimMap f) := by
+  obtain ⟨_, _, _, _, hLf⟩ := reedyCofibration_pointwiseLeftKanMap_reedy_bounded (proj deg) h5
+    (tdeg deg) (fun g ↦ tdeg_cond hdeg g) (fun z ↦ ⟨_, tdeg_comma_lt z⟩) hf
+  obtain ⟨_, _, hc⟩ := Zigzag.cofibration_colimMap h5 (pointwiseLeftKanMap (proj deg) f) hLf
+  obtain ⟨_, hCX⟩ := exists_colimit hdeg h5 X hf.1
+  obtain ⟨_, hCY⟩ := exists_colimit hdeg h5 Y hf.2.1
+  obtain ⟨_, hCLY⟩ := Zigzag.exists_colimit h5 _ hLf.2.1
+  refine ⟨inferInstance, inferInstance, ?_⟩
+  rw [colimMap_eq_lan f]
+  have := cofibration_of_isIso (((proj deg).leftKanExtension X).colimitIsoOfIsLeftKanExtension
+    ((proj deg).leftKanExtensionUnit X)).inv
+  have := cofibration_of_isIso (((proj deg).leftKanExtension Y).colimitIsoOfIsLeftKanExtension
+    ((proj deg).leftKanExtensionUnit Y)).hom
+  infer_instance
+
+/-- **Tameness (P2, weak equivalences).** The colimit over `T(E)` of a levelwise
+weak equivalence of Reedy cofibrant diagrams is a weak equivalence. Only CF5 is
+used beyond CF1–CF4. -/
+theorem weakEquivalence_colimMap (h5 : CoproductCofibrationAxiom.{0} M)
+    (h5t : TrivialCoproductAxiom.{0} M) {X Y : Telescoped deg ⥤ M}
+    [∀ t, HasColimit (latchingDiagram X t)] [∀ t, HasColimit (latchingDiagram Y t)]
+    (hX : IsReedyCofibrant X) (hY : IsReedyCofibrant Y) (f : X ⟶ Y)
+    (hw : ∀ t, WeakEquivalence (f.app t)) :
+    ∃ (_ : HasColimit X) (_ : HasColimit Y), WeakEquivalence (colimMap f) := by
+  obtain ⟨_, _, hRX⟩ := reedyCofibrant_lan hdeg h5 X hX
+  obtain ⟨_, _, hRY⟩ := reedyCofibrant_lan hdeg h5 Y hY
+  obtain ⟨_, _, hLw⟩ := reedyCofibrant_pointwiseLeftKanMap_weakEquivalence_bounded (proj deg) h5
+    h5t (tdeg deg) (fun g ↦ tdeg_cond hdeg g) (fun z ↦ ⟨_, tdeg_comma_lt z⟩) hX hY f hw
+  obtain ⟨_, _, hc⟩ := Zigzag.weakEquivalence_colimMap h5 h5t (pointwiseLeftKanMap (proj deg) f)
+    hRX hRY hLw
+  obtain ⟨_, -⟩ := exists_colimit hdeg h5 X hX
+  obtain ⟨_, -⟩ := exists_colimit hdeg h5 Y hY
+  refine ⟨inferInstance, inferInstance, ?_⟩
+  rw [colimMap_eq_lan f]
+  have := weakEquivalence_of_isIso (((proj deg).leftKanExtension X).colimitIsoOfIsLeftKanExtension
+    ((proj deg).leftKanExtensionUnit X)).inv
+  have := weakEquivalence_of_isIso (((proj deg).leftKanExtension Y).colimitIsoOfIsLeftKanExtension
+    ((proj deg).leftKanExtensionUnit Y)).hom
+  infer_instance
+
 end Telescoped
 
 end ABCCofibrations

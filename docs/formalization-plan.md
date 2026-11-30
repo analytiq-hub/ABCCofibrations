@@ -531,6 +531,19 @@ directed-poset indices. The [resolution note](mathematics/semisimplicial-resolut
 records the correction and reference chain. Native inverse results should
 continue to follow by duality.
 
+### Homotopy colimits without CF6 (planned, 2026-11-30)
+
+The [CF6-free note](mathematics/homotopy-colimits-without-cf6.md) plans
+homotopy colimits for CF1–CF5 cofibration categories. It replaces Δ′D with a
+telescoped resolution Ẽ ⊂ Δ′D × Z, whose colimits are mapping telescopes of
+finite-height colimits. One step remains open, the constant telescope lemma
+(T3c): A → Tel(cA) is a weak equivalence. CF6 implies it; the plan is to state
+it as a named hypothesis and develop the rest relative to it. `Zigzag.lean`
+provides the zigzag Z, its degree and projection to ℕ, and T1 (existence,
+cofibrancy, homotopy invariance and Reedy replacement of telescopes) using
+only CF5. Next: the shift and subsequence lemmas (T2), then T3c as a
+hypothesis together with CF6 ⇒ T3c.
+
 ### Saved stopping point and ordered next steps (2026-11-20)
 
 The current increment is finished and verified as infrastructure and obstruction
@@ -1411,3 +1424,4 @@ Treat that documentation update as part of completing the increment.
 | 2026-11-21 | Proposition 9.5.4(2) by duality | `ResolutionLimitEquivalences.lean`: transport of Reedy cofibrancy along C ≅ Cᵒᵖᵒᵖ (`isReedyCofibrant_opOp_comp`). For a fibration category, Reedy fibrant X on Δ′ᵒᵖD gives Reedy cofibrant X.rightOp. Proves the key step and (a),(b), with relative limits as `unop` of colimits in Mᵒᵖ. Full build passed (3362 jobs), without warnings; audits use only the standard three axioms. Next: 9.5.5–9.5.8. |
 | 2026-11-21 | Theorem 9.5.5 (Cisinski's pointwise structures) | `PointwiseArbitraryCofibrationCategory.lean`: CF4 for pointwise diagrams over an arbitrary small `D : Type` via Reedy replacement on Δ′D, left Kan extension along pₜ, the repaired 9.5.4(1)(a), and excision. Hence the cofibration category instance and, by duality, the fibration category. Full build passed (3364 jobs), without warnings; audits use only the standard three axioms. Next: 9.5.6–9.5.8. |
 | 2026-11-22 | Restricted diagram structures (CF1–CF4) | `ClosedSubcategory.lean`: a full subcategory closed under the initial object, cofibration pushouts and backward weak equivalences is a precofibration category. `RestrictedDiagrams.lean`: `W`-restricted diagrams are closed for the Reedy (direct) and pointwise structures (pointwise gluing, 2-out-of-3), giving 9.3.8(1) and 9.5.6(1) at CF1–CF4, and the restricted structure on Δ′D used by 9.5.7. Full build passed (3368 jobs), without warnings; audits use only the standard three axioms. Next: Proposition 9.5.7. |
+| 2026-11-30 | Zigzag telescopes without CF6 | `Zigzag.lean`: the zigzag poset Z (direct, degrees < 2), `Zigzag.proj : Z ⥤ ℕ`, and T1 for telescopes (colimit existence and cofibrancy, cofibrations, homotopy invariance, Reedy replacement), using CF1–CF4 with `CoproductCofibrationAxiom` and `TrivialCoproductAxiom` only. Plan in [the CF6-free note](mathematics/homotopy-colimits-without-cf6.md); open step: the constant telescope lemma. Full build passed (3370 jobs), without warnings; 5 declaration audits use only `propext`, `Classical.choice`, and `Quot.sound`. Next: T2 (shift/subsequence), then T3c as a hypothesis and CF6 ⇒ T3c. |

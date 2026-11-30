@@ -1,0 +1,285 @@
+# Homotopy colimits without CF6: telescopes
+
+This note plans a construction of homotopy colimits in a cofibration category
+that satisfies CF1–CF5 but not necessarily CF6. CF6 is the axiom on countable
+sequences of cofibrations. The construction replaces the sequential colimits
+that CF6 provides with mapping telescopes, which CF5 and pushouts can build.
+
+Status (2026-11-30): this is a plan with one open step. §§1–5 are either
+standard or reduce to finite-height Reedy theory that the library already
+proves without CF6. §6 isolates the single statement that is not yet proved,
+the **constant telescope lemma**. Lean work has begun with the zigzag category
+and the telescope colimits; see §8.
+
+The source is Rădulescu-Banu, *Cofibrations in Homotopy Theory*,
+math/0610009v4, §§9.3–9.6. In the paper, CF1–CF6 are assumed throughout
+Chapter 9.
+
+## 1. Where the paper uses CF6
+
+The paper builds $\operatorname{L\,colim}_u$ for $u\colon D_1\to D_2$ from the
+direct resolution $p_t\colon\Delta'D\to D$ (§9.5). The key functor is
+
+$$
+\operatorname{colim}_{p_t}\colon M^{\Delta'D}_{\mathrm{res,rcof}}\longrightarrow M^{D},
+\qquad
+(\operatorname{colim}_{p_t}X)_d=\operatorname{colim}_{(p_t\downarrow d)}X ,
+$$
+
+which Prop. 9.5.7 shows is a cofibrant approximation. Thm. 9.6.3 then gets
+both the derived functor and the adjunction $\operatorname{L\,colim}_u\dashv
+\operatorname{ho}u^*$ from it, using Thm. 6.2.2 and Thm. 5.8.3.
+
+$\Delta'D$ always has objects of every degree, since the string
+$d\xrightarrow{1}d\xrightarrow{1}\cdots\xrightarrow{1}d$ is allowed. The same
+holds for $(p_t\downarrow d)\cong\Delta'(D\downarrow d)$ (Lemma 9.5.1). The
+colimit of a Reedy cofibrant diagram over a direct category of unbounded degree
+is the sequential colimit of its degree truncations (Thm. 9.3.5). **This is
+the only place CF6 enters.** The library already reflects this:
+`reedyCofibrant_colimit_bounded`, `reedyCofibration_colimMap_bounded`,
+`reedyCofibrant_colimMap_weakEquivalence_bounded` and
+`reedy_factorization_bounded` need only CF1–CF4 together with
+`CoproductCofibrationAxiom` (CF5(1)) and, for weak equivalences,
+`TrivialCoproductAxiom` (CF5(2)).
+
+## 2. No single finite-height replacement
+
+One might look for a direct category $E$ of finite height $h$ and a homotopy
+final $\pi\colon E\to D$. In general there is none. The nondegenerate simplices
+of $N(E)$ are chains of nonidentity arrows, and their length is at most $h$. So
+$BE$ has dimension at most $h$. Homotopy finality gives $BE\simeq BD$ (Quillen's
+Theorem A). For $D=B(\mathbb Z/2)$ we have $BD=\mathbb{RP}^\infty$, whose
+$\mathbb F_2$-cohomology is nonzero in every degree. The same obstruction for
+filtered replacements is recorded in
+[the replacement survey](direct-and-filtered-replacements.md).
+
+Such an $E$ does exist in special cases: $D$ direct of finite height ($E=D$),
+finite-dimensional posets (nondegenerate chains), and $\omega$ (the zigzag
+below). For a general $D$, finitely many layers are glued with one telescope
+instead.
+
+## 3. The zigzag and the telescope
+
+Let $Z$ be the poset
+
+$$
+a_0\to b_0\leftarrow a_1\to b_1\leftarrow a_2\to\cdots ,
+$$
+
+with $\deg a_n=0$ and $\deg b_n=1$. Let $\pi\colon Z\to\omega$ send
+$a_n\mapsto n$ and $b_n\mapsto n+1$. A $Z$-diagram $P$ is Reedy cofibrant when
+each $P(a_n)$ is cofibrant and each $P(a_n)\sqcup P(a_{n+1})\to P(b_n)$ is a
+cofibration. Its colimit is the single pushout
+
+$$
+\begin{array}{ccc}
+\coprod_n\bigl(P(a_n)\sqcup P(a_{n+1})\bigr) & \rightarrowtail & \coprod_n P(b_n)\\
+\big\downarrow & & \big\downarrow\\
+\coprod_n P(a_n) & \longrightarrow & \operatorname{Tel}(P)
+\end{array}
+$$
+
+The top map is a cofibration by CF5(1), and the pushout exists by CF3. For a
+sequence $Y_0\to Y_1\to\cdots$ of maps between cofibrant objects, factor
+$(f_n,1)\colon Y_n\sqcup Y_{n+1}\to Y_{n+1}$ as a cofibration followed by a
+weak equivalence $\operatorname{Cyl}_n\to Y_{n+1}$. The resulting diagram
+$P(a_n)=Y_n$, $P(b_n)=\operatorname{Cyl}_n$ is a Reedy cofibrant replacement
+of $\pi^*Y$, and $\operatorname{Tel}(Y):=\operatorname{colim}_Z P$. The maps
+$f_n$ need not be cofibrations.
+
+Using CF1–CF5 only, the following finite facts hold.
+
+- **T1 (homotopy invariance).** $\operatorname{colim}_Z$ sends Reedy cofibrations
+  to cofibrations, and levelwise weak equivalences between Reedy cofibrant
+  diagrams to weak equivalences. $Z$ has degrees below 2, so this is the
+  bounded theory of §1.
+- **T2 (subsequences and interleavings).** Group the pieces of $Z$ in pairs.
+  This gives a strict isomorphism between $\operatorname{Tel}(Y)$ and the
+  telescope of the subsequence $(Y_{2k})$, with cylinders
+  $\operatorname{Cyl}_{2k}\cup_{Y_{2k+1}}\operatorname{Cyl}_{2k+1}$. These are
+  valid cylinders for $Y_{2k}\to Y_{2k+2}$, since
+  $Y_{2k+1}\rightarrowtail\operatorname{Cyl}_{2k}$ is a trivial cofibration.
+  Applying this to the merged sequence of an interleaving
+  ($f_n\colon Y_n\to Y'_n$, $g_n\colon Y'_n\to Y_{n+1}$, $g_nf_n=\Phi^Y_n$,
+  $f_{n+1}g_n=\Phi^{Y'}_n$), and collapsing the cylinders of the $f_n$, shows
+  that $\operatorname{Tel}(f)$ is a weak equivalence. A special case is the
+  **shift lemma**: $\operatorname{Tel}(\Phi)\colon\operatorname{Tel}(Y)\to
+  \operatorname{Tel}(Y[1])$ is a weak equivalence for every sequence $Y$, with
+  $g_n=1$.
+- **Tail inclusion.** $\operatorname{Tel}(Y[1])\to\operatorname{Tel}(Y)$ is a
+  weak equivalence. It is the pushout of the trivial cofibration
+  $Y_1\rightarrowtail\operatorname{Cyl}_0$.
+
+T2 is checked by hand here, not in Lean.
+
+## 4. The telescoped resolution $\tilde E$
+
+Let $\tilde E\subset\Delta'D\times Z$ be the full subcategory on the pairs
+$(\sigma,z)$ with $\deg\sigma\le\pi(z)$. Equivalently, it is the Grothendieck
+construction of $z\mapsto\Delta'D^{\le\pi(z)}$. Let
+$q=p_t\circ\mathrm{pr}_1\colon\tilde E\to D$. A $\tilde E$-diagram is
+*restricted* if it inverts the arrows in the fibres of $q$. These include the
+zigzag arrows $(\sigma,a_n)\to(\sigma,b_n)\leftarrow(\sigma,a_{n+1})$.
+
+| | Property | Status |
+|---|---|---|
+| P1 | $\tilde E$ is direct, and its latching categories are finite (faces of $\sigma$ times at most three objects of $Z$). So Reedy factorizations need only pushouts. | routine |
+| P2 | **Tameness.** For Reedy cofibrant $W$, $\operatorname{colim}_{\tilde E}W$ exists and is the telescope of the truncated colimits $\operatorname{colim}_{\Delta'D^{\le n}}W$. It preserves cofibrations, weak equivalences between Reedy cofibrant diagrams, and pushouts. | needs a Fubini–Reedy lemma: fibrewise colimits of a Reedy cofibrant diagram on a Grothendieck construction over $Z$ form a Reedy cofibrant $Z$-diagram |
+| P3 | $(q\downarrow d)\cong\tilde E(D\downarrow d)$, and $(q\downarrow d)\to\tilde E$ is a discrete fibration, so restriction preserves Reedy cofibrancy. | routine, as for $\Delta'D$ |
+| P4 | **Key step.** For restricted Reedy cofibrant $X$, the map $X_{((d),a_0)}\to\operatorname{colim}_{(q\downarrow d)}X$ is a weak equivalence. | open, see §6 |
+
+## 5. Canonicity, universal property and adjunction
+
+**Canonicity** needs only CF1–CF4 plus the finite facts. There are three steps:
+$q^*$, then a Reedy replacement on $\tilde E$ (no colimit needed, since every
+latching category is finite), then $\operatorname{colim}_{\tilde E}$. Each step
+is a strict functor that preserves weak equivalences on its domain. The
+replacements enter only through quasi-inverses of the equivalences induced by
+the cofibrant approximations (Thm. 5.5.1). So
+
+$$
+\mathbb L\operatorname{colim}_D:=\operatorname{ho}(\operatorname{colim}_{\tilde E})\circ s\circ\operatorname{ho}(q^*)
+\colon \operatorname{ho}M^D\to\operatorname{ho}M
+$$
+
+is well defined up to unique natural isomorphism.
+
+**Universal property and adjunction.** Given P4, rerun the paper with
+$(\tilde E,q)$ in place of $(\Delta'D,p_t)$:
+
+1. **Prop. 9.5.4′(a),(b)** follow from P4 exactly as in
+   `ResolutionColimitEquivalences.lean`.
+2. **Thm. 9.5.5′** gives the pointwise structure on $M^D$, with CF4 obtained
+   from $\operatorname{colim}_q$. It satisfies CF1–CF5.
+3. **Prop. 9.5.7′.** $\operatorname{colim}_q$ is a cofibrant approximation:
+   - CFA1 holds by P2;
+   - CFA2 holds by 9.5.4′(b);
+   - CFA3 holds by P2 (pushouts);
+   - CFA4 holds by the paper's factorization argument.
+4. **Universal property.** Lemma 9.6.2′, Thm. 6.2.2 and Cor. 4.3.4 give the
+   total left derived functor of $\operatorname{colim}_u$ on
+   $M^{D_1}_{\operatorname{colim}u}$. In mathlib's terminology this is a right
+   Kan extension; the paper's Def. 4.3.1 swaps the names.
+5. **Adjunction.** Thm. 5.8.3 with $v_1=\operatorname{colim}_{uq}$,
+   $v_2=u^*$, $t_1=\operatorname{colim}_q$ and $t_2=1$ gives
+   $\operatorname{L\,colim}_u\dashv\operatorname{ho}u^*$. The strict partial
+   adjunction uses
+   $\operatorname{colim}_{uq}\cong\operatorname{colim}_u\operatorname{colim}_q$,
+   which exists by P2 and P3, since $(uq\downarrow d_2)\cong\tilde E(u\downarrow d_2)$.
+
+## 6. The open step: the constant telescope lemma
+
+**Why Lemma K′ does not apply directly.** Lemma K′
+(`weakEquivalence_colimit_ι_of_weakContraction`) uses the contraction
+$A=$ "append $d$" of $(p_t\downarrow d)$, with
+$\mathrm{id}\Rightarrow A\Leftarrow c_e$. $A$ raises degree by one. In a direct
+category of finite height, any $\alpha\colon\mathrm{id}\Rightarrow A$ must be
+the identity on top-degree objects. So no finite-height truncation, and no
+$\tilde E$, carries such a contraction. In $Z$ itself, every natural
+transformation out of the identity is the identity.
+
+**Lemma K up to shift.** Write $C=(p_t\downarrow d)$, $C_n=C^{\le n}$ and
+$Y_n=\operatorname{colim}_{C_n}X$ for a Reedy cofibrant $X$ on $C$. Reedy
+factorizations on $C$ need no colimits, so Steps 1–2 of Lemma K are unchanged,
+producing $q\colon Q\to c(X_e)$ and $(a,b)\colon X\sqcup Q\rightarrowtail W$.
+Step 3 produces maps $\rho_n\colon W_n\to Y_{n+1}$, using $A(C_n)\subset
+C_{n+1}$. They satisfy
+
+$$
+\rho_n a_n=\Phi^Y_n,\qquad \rho_n b_n=\iota_e\,\kappa_n ,
+$$
+
+so the identities hold only *up to one shift*. On telescopes,
+$\operatorname{Tel}(\rho)\operatorname{Tel}(a)=\operatorname{Tel}(\Phi^Y)$ is a
+weak equivalence by the shift lemma (T2), and T1 handles $a$ and $b$. In Step
+5, the 2-out-of-6 argument needs to compare $\operatorname{Tel}(c X_e)$ with
+$X_e$:
+
+> **Constant telescope lemma (T3c).** For a cofibrant $A$, the inclusion
+> $A\to\operatorname{Tel}(cA)$ of the telescope of the constant sequence
+> $A\xrightarrow{1}A\xrightarrow{1}\cdots$ is a weak equivalence. Equivalently,
+> the fold map $\operatorname{Tel}(cA)\to A$ is.
+
+**The truncated colimits are not homotopically constant.** One might hope to
+avoid telescopes because each $Y_n\to Y_{n+1}$ is a weak equivalence. It is
+not. Take $D=*$ and $X$ a replacement of the constant diagram on
+$\Delta'(*)=\Delta_{\mathrm{inj}}$. Then $Y_n$ models $A\otimes$ (the
+$n$-skeleton of the fat point), whose chain complex is
+$\mathbb Z\xleftarrow{0}\mathbb Z\xleftarrow{1}\mathbb Z\xleftarrow{0}\cdots$.
+For odd $n$ it has an extra class in degree $n$. So the telescope is genuinely
+needed.
+
+**What is known about T3c.**
+
+- Under CF6 it is immediate. $\operatorname{Tel}(cA)$ is the colimit of the
+  finite telescopes $C_n$, and each $C_n\to C_{n+1}$ is the pushout of the
+  trivial cofibration $A\rightarrowtail\operatorname{Cyl}_n$. CF6(2) applies.
+- It does **not** follow from finite manipulations. T1, T2 and the gluing
+  lemma reduce every telescope statement used above to T3c, but leave T3c
+  itself invariant: shifting a constant sequence gives the same sequence. The
+  comparison map to the strict colimit $A$ of the identity zigzag is not
+  covered by the gluing lemma, because the fold
+  $\coprod(A\sqcup A)\to\coprod A$ is not a cofibration. Extending to the cone
+  $Z^{\triangleleft}$ (where Lemma K applies) fails too, because restriction
+  to $Z$ destroys Reedy cofibrancy.
+- **Evidence that it holds.** In an additive category with countable sums,
+  $0\to\bigoplus A\xrightarrow{1-s}\bigoplus A\xrightarrow{\Sigma}A\to0$ is
+  split exact, with the retraction defined summandwise by finite sums
+  ($e_n\mapsto-(e_0+\dots+e_{n-1})$). It uses only the universal property of
+  the sum (an Eilenberg swindle). In $\infty$-categories, pushouts and
+  countable coproducts generate all countable colimits (Lurie, *HTT* §4.4.2),
+  and a colimit of a diagram inverting all edges over a weakly contractible
+  index is its value. Transferring this to ABC categories would go through
+  Szumiło's frames and the Kapulkin–Szumiło comparison, and would need checking.
+- **Candidate direct proof: a homotopy swindle.** Build a homotopy from
+  $\mathrm{id}_{\operatorname{Tel}}$ to (inclusion)$\circ$(fold), piece by
+  piece. On piece $n$, use the concatenated cylinder
+  $L_n=\operatorname{Cyl}_0\cup_A\cdots\cup_A\operatorname{Cyl}_{n-1}$ as a
+  path from level $n$ to level $0$. The required fillers on the pieces
+  $\operatorname{Cyl}_n$ have boundary loops of the degenerate form
+  $L_{n+1}\ast L_{n+1}^{-1}$. Extensions are made after replacing the target
+  by one pushout along a sum of trivial cofibrations, which is trivial by
+  CF5(2). Making the fillers strict is the part not yet worked out.
+
+**Recommended formal route.** State T3c as a named hypothesis
+(`ConstantTelescopeAxiom`), prove that CF6 implies it, and develop §§4–5
+relative to it. The main theorem then reads "CF1–CF5 and T3c imply homotopy
+colimits for all small diagrams", and the investigation of CF1–CF5 ⇒ T3c
+proceeds separately.
+
+## 7. Differences from the paper
+
+- The paper assumes CF1–CF6 and uses $\Delta'D$. This plan assumes CF1–CF5,
+  together with T3c until it is proved, and uses $\tilde E$.
+- Homotopy colimits along $u$ are characterized by the adjunction with
+  $\operatorname{ho}u^*$ and by Def. 9.6.1 on
+  $M^{D_1}_{\operatorname{colim}u}$. Without CF6 the latter subcategory can be
+  smaller, but the proof of 9.6.3 is unchanged.
+- The pointwise structure on $M^D$ (Thm. 9.5.5) is obtained without CF6,
+  satisfying CF1–CF5.
+- The key step uses Lemma K′ up to shift, not the paper's initial-object
+  argument, which fails (see [the resolution note](semisimplicial-resolution.md)).
+
+## 8. Lean status
+
+| Item | Lean | Status |
+|---|---|---|
+| Zigzag $Z$, degree, $\pi\colon Z\to\omega$ | `Zigzag.lean` | done |
+| T1 for $Z$ (existence, cofibrancy, homotopy invariance, CF1–CF5) | `Zigzag.lean` | done |
+| T2, tail inclusion, shift lemma | | planned |
+| T3c as a hypothesis, and CF6 ⇒ T3c | | planned |
+| $\tilde E$, P1–P3 (Fubini–Reedy) | | planned |
+| P4 (Lemma K′ up to shift, assuming T3c) | | planned |
+| 9.5.4′–9.6.3′ | | planned |
+
+## References
+
+- Rădulescu-Banu, *Cofibrations in Homotopy Theory*, math/0610009v4, §§9.3–9.6.
+- Cisinski, *Catégories dérivables*, Bull. SMF 138 (2010): derivators on finite
+  direct categories (§2.1) from cofibration categories without infinite
+  colimits.
+- Szumiło, *Homotopy theory of cofibration categories*, HHA 18 (2016), and
+  *Frames in cofibration categories*, AGT 17 (2017) §3: finite homotopy
+  colimits via stabilizing degree filtrations; κ-cocompleteness there
+  includes sequential colimits (C6).
+- Lurie, *Higher Topos Theory*, §4.4.2.

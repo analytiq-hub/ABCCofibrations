@@ -212,3 +212,5 @@ import ABCCofibrations.ReedyPrecofibrationCF5
 import ABCCofibrations.TelescopedApproximation
 import ABCCofibrations.RelativeColimitDiagrams
 import ABCCofibrations.TelescopedColimitDiagrams
+import ABCCofibrations.TelescopedColimitApproximation
+import ABCCofibrations.HomotopyColimitExistence

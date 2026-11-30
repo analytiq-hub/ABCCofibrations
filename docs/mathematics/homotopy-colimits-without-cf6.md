@@ -196,10 +196,20 @@ $(\tilde E,q)$ in place of $(\Delta'D,p_t)$:
    computation is needed). CF4 goes through $\tilde E_1$, using
    $\operatorname{colim}^u\operatorname{colim}_q\cong\operatorname{colim}_{uq}$
    (Prop. 4.3.3(2)) and Thm. 9.4.2′ for $uq$.
-5. **Universal property.** Lemma 9.6.2′, Thm. 6.2.2 and Cor. 4.3.4 give the
-   total left derived functor of $\operatorname{colim}_u$ on
-   $M^{D_1}_{\operatorname{colim}u}$. In mathlib's terminology this is a right
-   Kan extension; the paper's Def. 4.3.1 swaps the names.
+5. **Universal property (done,** `TelescopedColimitApproximation.lean`,
+   `HomotopyColimitExistence.lean`**).** Lemma 9.6.2′(1)(b): $\operatorname{colim}_q$
+   into $M^{D_1}_{\operatorname{colim}u}$ is a cofibrant approximation (its CFA
+   axioms reduce to those of 9.5.7′). Since
+   $\operatorname{colim}^u\operatorname{colim}_q\cong\operatorname{colim}_{uq}$
+   preserves weak equivalences between Reedy cofibrant diagrams, Thm. 6.2.2
+   gives the total left derived functor of
+   $\operatorname{colim}^u\colon M^{D_1}_{\operatorname{colim}u}\to M^{D_2}$.
+   Lemma 9.6.2′(1)(c): the inclusion
+   $M^{D_1}_{\operatorname{colim}u}\to M^{D_1}$ induces an equivalence of
+   homotopy categories, because $\operatorname{colim}_q$ into either category
+   is a cofibrant approximation. Cor. 4.3.4 then gives the homotopy colimit of
+   Def. 9.6.1 (`exists_homotopyColimit`). In mathlib's terminology it is a
+   *right* Kan extension; the paper's Def. 4.3.1 swaps the names.
 6. **Adjunction.** Thm. 5.8.3 with $v_1=\operatorname{colim}_{uq}$,
    $v_2=u^*$, $t_1=\operatorname{colim}_q$ and $t_2=1$ gives
    $\operatorname{L\,colim}_u\dashv\operatorname{ho}u^*$. The strict partial
@@ -438,7 +448,8 @@ proceeds separately.
 | 9.5.5′ (CF1–CF5) | `TelescopedPointwiseStructure.lean`, `PointwiseCoproductAxioms.lean` | done |
 | 9.5.7′ (with the CF5 Reedy structure on $\tilde E$-diagrams) | `ReedyPrecofibrationCF5.lean`, `TelescopedApproximation.lean` | done |
 | 9.6.2′(1)(a) | `RelativeColimitDiagrams.lean`, `TelescopedColimitDiagrams.lean` | done |
-| 9.6.2′(1)(b),(c), 9.6.3′ (universal property, adjunction) | | planned |
+| 9.6.2′(1)(b),(c), 9.6.3′ existence (Def. 9.6.1) | `TelescopedColimitApproximation.lean`, `HomotopyColimitExistence.lean` | done |
+| 9.6.3′ adjunction (needs Thm. 5.8.3, abstract partial adjunction) | | planned |
 
 ## References
 

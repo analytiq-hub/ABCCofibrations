@@ -203,3 +203,5 @@ import ABCCofibrations.TelescopedSequence
 import ABCCofibrations.ZigzagTelescopicWE
 import ABCCofibrations.ContractionSequences
 import ABCCofibrations.TelescopedKeyStep
+import ABCCofibrations.TelescopedComma
+import ABCCofibrations.ResolutionKeyStep

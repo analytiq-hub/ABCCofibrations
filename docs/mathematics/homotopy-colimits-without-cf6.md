@@ -139,7 +139,7 @@ zigzag arrows $(\sigma,a_n)\to(\sigma,b_n)\leftarrow(\sigma,a_{n+1})$.
 | P1 | $\tilde E$ is direct, and its latching categories are finite (faces of $\sigma$ times at most three objects of $Z$). So Reedy factorizations need only pushouts. | routine |
 | P2 | **Tameness.** For Reedy cofibrant $W$, $\operatorname{colim}_{\tilde E}W$ exists and is the telescope of the truncated colimits $\operatorname{colim}_{\Delta'D^{\le n}}W$. It preserves cofibrations, weak equivalences between Reedy cofibrant diagrams, and pushouts. | the Fubini–Reedy step is the left Kan extension along $\pi\colon\tilde E\to Z$: its comma categories $\pi^{-1}(Z_{\le z})$ have bounded degree, so 9.4.3(1)(a) holds with CF5 alone and $\operatorname{Lan}_\pi W$ is a Reedy cofibrant zigzag with the same colimit. Done for any direct $E$ (`Telescoped.exists_colimit`, `cofibration_colimMap`, `weakEquivalence_colimMap`); pushouts follow from colimits commuting with colimits |
 | P3 | Each $(q\downarrow d)$ maps to $Z$ with comma categories of bounded degree, so it is tame like $T(E)$; restriction to $(q\downarrow d)$ preserves Reedy cofibrancy (`isReedyCofibrant_comma`). No isomorphism $(q\downarrow d)\cong T(\Delta'(D\downarrow d))$ is needed. | done |
-| P4 | **Key step.** For restricted Reedy cofibrant $X$, the map $X_{((d),a_0)}\to\operatorname{colim}_{(q\downarrow d)}X$ is a weak equivalence. | open, see §6 |
+| P4 | **Key step.** For restricted Reedy cofibrant $X$, the map $X_{((d),a_0)}\to\operatorname{colim}_{(q\downarrow d)}X$ is a weak equivalence. | done, assuming T3c (§6; `ResolutionKeyStep.lean`) |
 
 ## 5. Canonicity, universal property and adjunction
 
@@ -320,7 +320,7 @@ over $C$, where $A$ *is* an endofunctor.
    are defined through lifts and are independent of them (T0). The shift
    lemma, T1 and T3c, with 2-out-of-6 in the saturated structure, finish the
    proof.
-6. **Transport** along the isomorphism of categories
+6. **Transport (done,** `TelescopedComma.lean`, `ResolutionKeyStep.lean`**)** along the isomorphism of categories
    $(q\downarrow d)\cong T((p_t\downarrow d))$, which preserves degrees, so
    Reedy cofibrancy transfers.
 
@@ -335,9 +335,20 @@ column gives that $X(e,a_0)\to\operatorname{colim}X$ is a weak equivalence.
 The hypotheses on $\bar X$ (it inverts $A\alpha$, $A\beta$, $\alpha_e$ and
 $\alpha_{Ae}$) are those of step 5.
 
-Step 6 is planned, not yet formalized. It uses only finite-height
-colimits, the tameness results, T0, T1, the shift lemma, T3c and the
-deformation lemma.
+**Transport to $(q\downarrow d)$ (done).** For any direct $E$ and
+$p\colon E\to D$, the comma category $(q\downarrow d)$ of
+$q=p\circ\mathrm{pr}$ is isomorphic to $T((p\downarrow d))$, with degrees
+taken from $E$ (`TelescopedComma.lean`). Suppose $(p\downarrow d)$ has a
+contraction $(A,\alpha,\beta)$ onto $e$ of degree $0$, with
+$\deg Ax\le\deg x+1$, such that $e$ and every $Ax$ have invertible structure
+maps. Then the four maps $A\alpha_x$, $A\beta_x$, $\alpha_e$, $\alpha_{Ae}$ lie
+over isomorphisms of $D$. If $X$ inverts the arrows over isomorphisms of $D$,
+the base of the transported diagram inverts them (by the base unit and
+2-out-of-3), and the assembly applies. For $E=\Delta'D$ and $p=p_t$, the
+paper's "append $d$" contraction has these properties: it adds one vertex, and
+$A x$ ends at $d$ with identity structure map (`ResolutionKeyStep.lean`). This
+proves P4, assuming T3c and 2-out-of-6 in the saturated structure, without
+CF6.
 
 **Recommended formal route.** State T3c as a named hypothesis
 (`ConstantTelescopeAxiom`), prove that CF6 implies it, and develop §§4–5
@@ -357,6 +368,9 @@ proceeds separately.
   satisfying CF1–CF5.
 - The key step uses Lemma K′ up to shift, not the paper's initial-object
   argument, which fails (see [the resolution note](semisimplicial-resolution.md)).
+- In P4 as formalized, $X$ inverts the arrows over isomorphisms of $D$, not
+  only the arrows over identities (the fibres of $q$). Reedy replacements of
+  $q^*F$ have this property, which is the case needed in 9.5.4′.
 
 ## 8. Lean status
 
@@ -392,8 +406,7 @@ proceeds separately.
 | Telescopic weak equivalences: closure under composition, 2-out-of-3, 2-out-of-6, shift | `ZigzagTelescopicWE.lean` | done |
 | Lemma K and K′ up to shift on sequences of truncated colimits (step 5) | `ContractionSequences.lean` | done |
 | P4 on $T(C)$ (assembly of steps 3–5) | `TelescopedKeyStep.lean` | done |
-| P4 (step 6: transport to $(q\downarrow d)$) | | in progress |
-| P4 (Lemma K′ up to shift, assuming T3c) | | planned |
+| P4 (step 6: transport to $(q\downarrow d)$, the $\Delta'$ contraction) | `TelescopedComma.lean`, `ResolutionKeyStep.lean` | done |
 | 9.5.4′–9.6.3′ | | planned |
 
 ## References

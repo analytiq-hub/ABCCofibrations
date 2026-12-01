@@ -649,6 +649,8 @@ category with CF5, and the hypothesis `hT` can be discharged throughout.
 | CF1–CF5 + saturation ⇒ T3c (§6A) | `ExtensionUpToWeakEquivalence.lean`, `ConstantTelescopeProof.lean` | done |
 | Thm. 9.6.3′ from CF1–CF5 alone (saturated structure) | `HomotopyColimitsCF5.lean` | done |
 | Cor. 9.6.4′ (composition of homotopy colimits) | `HomotopyColimitComposition.lean` | done |
+| 2-out-of-6 ⇒ W saturated; Thm. 9.6.3′ and conservation (Thm. 9.7.1) for (C, W) under 2-out-of-6 | `TwoOutOfSixSaturation.lean` | done |
+| Conservation for direct D without 2-out-of-6 | | in progress |
 | CF6 ⇒ T3 for homotopically constant zigzags | `ZigzagConstantTelescope.lean` | done |
 | `P (a n) ⟶ P (b n)` is a cofibration for Reedy cofibrant `P` | `ZigzagConstantTelescope.lean` | done |
 | T0 (choice independence) | `ZigzagChoice.lean` | done |

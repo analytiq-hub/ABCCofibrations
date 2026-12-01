@@ -658,6 +658,16 @@ $b$ with $ab\in W$, and then to $b$ to get $c$ with $bc\in W$. In
 $\operatorname{ho}(M^D)$ the map $b$ has a left and a right inverse, so it is
 invertible. Then $a$ is invertible, and so is $f$.
 
+**Consequence: Thm. 9.6.3′ for $(M, W)$ and direct diagrams.** For direct $D$,
+conservation says that $\gamma_W\colon M^D\to\operatorname{ho}_W(M^D)$ inverts the
+pointwise $\overline W$. So it is also a localization at the pointwise
+$\overline W$, and $\operatorname{ho}_W(M^D)\simeq\operatorname{ho}_{\overline W}(M^D)$
+compatibly with the localization functors and with $u^*$. Transporting the
+saturated-structure theorem across these equivalences gives, for any
+$u\colon D_1\to D_2$ between small direct categories, the homotopy colimit along
+$u$ for $(M, W)$ itself: it is a Kan extension in the sense of Def. 9.6.1 and is
+left adjoint to $\operatorname{ho}u^*$.
+
 ## 7. Differences from the paper
 
 - The paper assumes CF1–CF6 and uses $\Delta'D$. This development assumes only
@@ -669,7 +679,8 @@ invertible. Then $a$ is invertible, and so is $f$.
   $M^{D_1}_{\operatorname{colim}u}$. Without CF6 the latter subcategory can be
   smaller, but the proof of 9.6.3 is unchanged.
 - Conservation (Thm. 9.7.1) is proved for $(M, W)$ itself when $D$ is direct
-  (§6B), and for every $D$ under 2-out-of-6.
+  (§6B), and for every $D$ under 2-out-of-6. Consequently Thm. 9.6.3′ holds for
+  $(M, W)$ itself along functors between direct categories.
 - The pointwise structure on $M^D$ (Thm. 9.5.5) is obtained without CF6,
   satisfying CF1–CF5.
 - The key step uses Lemma K′ up to shift, not the paper's initial-object
@@ -690,6 +701,7 @@ invertible. Then $a$ is invertible, and so is $f$.
 | Cor. 9.6.4′ (composition of homotopy colimits) | `HomotopyColimitComposition.lean` | done |
 | 2-out-of-6 ⇒ W saturated; Thm. 9.6.3′ and conservation (Thm. 9.7.1) for (C, W) under 2-out-of-6 | `TwoOutOfSixSaturation.lean` | done |
 | Conservation (Thm. 9.7.1) for direct D without 2-out-of-6 (§6B) | `ConservationDirect.lean` | done |
+| Thm. 9.6.3′ for (M, W) and direct D₁, D₂, from CF1–CF5 (§6B) | `HomotopyColimitsDirect.lean` | done |
 | CF6 ⇒ T3 for homotopically constant zigzags | `ZigzagConstantTelescope.lean` | done |
 | `P (a n) ⟶ P (b n)` is a cofibration for Reedy cofibrant `P` | `ZigzagConstantTelescope.lean` | done |
 | T0 (choice independence) | `ZigzagChoice.lean` | done |

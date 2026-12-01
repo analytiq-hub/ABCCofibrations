@@ -223,3 +223,4 @@ import ABCCofibrations.HomotopyColimitsCF5
 import ABCCofibrations.HomotopyColimitComposition
 import ABCCofibrations.TwoOutOfSixSaturation
 import ABCCofibrations.ConservationDirect
+import ABCCofibrations.HomotopyColimitsDirect

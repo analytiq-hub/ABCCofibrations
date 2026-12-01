@@ -621,6 +621,43 @@ at once, as long cylinders, removes the dependence between steps.
 Then `ConstantTelescopeAxiom M` holds for every saturated precofibration
 category with CF5, and the hypothesis `hT` can be discharged throughout.
 
+## 6B. Conservation for direct diagrams (formalized)
+
+Let $M$ satisfy CF1–CF5 and let $D$ be a small direct category. Theorem 9.7.1
+then holds for $(M, W)$ itself: a map $f\colon A\to B$ of $D$-diagrams with every
+$f_d$ invertible in $\operatorname{ho}M$ is invertible in $\operatorname{ho}(M^D)$,
+where $M^D$ has the pointwise weak equivalences. Neither 2-out-of-6 nor saturation
+of $W$ is assumed. For general $D$ the same conclusion would need T3c for $W$, not
+only for $\overline W$; it is known under 2-out-of-6.
+
+**Key step (Lemma 7.2.1 for Reedy diagrams).** Let $f\colon X\to Y$ be a map of
+Reedy cofibrant diagrams with every $f_d\in\overline W$. Then there is a Reedy
+cofibration $a\colon Y\to Z$ with $f a$ a pointwise weak equivalence.
+
+Construct $Z$ and $a$ by induction on degree. At a new object $d$, with $Z$ and
+$a$ already defined below $d$:
+
+1. $L_d(fa)\colon L_dX\to L_dZ$ is a weak equivalence (bounded Reedy colimits,
+   Thm. 9.3.5(1)(c)).
+2. $L_d(f)$ lies in $\overline W$ (the same theorem in the saturated structure).
+   So $\varphi = L_d(a)$ lies in $\overline W$ by 2-out-of-3.
+3. Let $Q = Y_d\sqcup_{L_dY}L_dZ$. The map $\mathrm{inl}\colon Y_d\to Q$ is the
+   cobase change of $\varphi$ along the cofibration $L_dY\to Y_d$, between cofibrant
+   objects, so it lies in $\overline W$. Hence $f_d\,\mathrm{inl}\in\overline W$.
+4. By Lemma 7.2.1 there is a cofibration $k\colon Q\to Z_d$ with
+   $f_d\,\mathrm{inl}\,k\in W$. Set $a_d=\mathrm{inl}\,k$. The relative latching
+   map of $a$ at $d$ is $k$, a cofibration.
+
+The layers are glued as in the Reedy factorization (Thm. 9.2.4(1)(a)), using only
+CF5.
+
+**Conservation.** Replace $A$ by a Reedy cofibrant $A'\to A$ and factor
+$A'\to A\to B$ as a Reedy cofibration $a\colon A'\to B'$ followed by a pointwise
+weak equivalence. Then every $a_d\in\overline W$. Apply the key step to $a$ to get
+$b$ with $ab\in W$, and then to $b$ to get $c$ with $bc\in W$. In
+$\operatorname{ho}(M^D)$ the map $b$ has a left and a right inverse, so it is
+invertible. Then $a$ is invertible, and so is $f$.
+
 ## 7. Differences from the paper
 
 - The paper assumes CF1–CF6 and uses $\Delta'D$. This development assumes only
@@ -631,6 +668,8 @@ category with CF5, and the hypothesis `hT` can be discharged throughout.
   $\operatorname{ho}u^*$ and by Def. 9.6.1 on
   $M^{D_1}_{\operatorname{colim}u}$. Without CF6 the latter subcategory can be
   smaller, but the proof of 9.6.3 is unchanged.
+- Conservation (Thm. 9.7.1) is proved for $(M, W)$ itself when $D$ is direct
+  (§6B), and for every $D$ under 2-out-of-6.
 - The pointwise structure on $M^D$ (Thm. 9.5.5) is obtained without CF6,
   satisfying CF1–CF5.
 - The key step uses Lemma K′ up to shift, not the paper's initial-object
@@ -650,7 +689,7 @@ category with CF5, and the hypothesis `hT` can be discharged throughout.
 | Thm. 9.6.3′ from CF1–CF5 alone (saturated structure) | `HomotopyColimitsCF5.lean` | done |
 | Cor. 9.6.4′ (composition of homotopy colimits) | `HomotopyColimitComposition.lean` | done |
 | 2-out-of-6 ⇒ W saturated; Thm. 9.6.3′ and conservation (Thm. 9.7.1) for (C, W) under 2-out-of-6 | `TwoOutOfSixSaturation.lean` | done |
-| Conservation for direct D without 2-out-of-6 | | in progress |
+| Conservation (Thm. 9.7.1) for direct D without 2-out-of-6 (§6B) | `ConservationDirect.lean` | done |
 | CF6 ⇒ T3 for homotopically constant zigzags | `ZigzagConstantTelescope.lean` | done |
 | `P (a n) ⟶ P (b n)` is a cofibration for Reedy cofibrant `P` | `ZigzagConstantTelescope.lean` | done |
 | T0 (choice independence) | `ZigzagChoice.lean` | done |
